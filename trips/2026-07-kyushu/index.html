@@ -1,0 +1,1302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F1EFE8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="九州六日">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<title>九州六日 · 鹿儿岛 × 福冈</title>
+<style>
+  :root{
+    --paper:#F1EFE8; --surface:#FBFAF6; --surface-2:#F5F2EA;
+    --ink:#1C2A33; --ink-soft:#57646C; --ink-faint:#8A949A;
+    --line:#E0DBCE;
+    --indigo:#285A86; --indigo-soft:#E4ECF3;
+    --kaki:#C0532E; --kaki-soft:#F6E3D8;
+    --moss:#3C7757; --moss-soft:#E2EDE5;
+    --shadow:0 1px 2px rgba(28,42,51,.06),0 6px 18px rgba(28,42,51,.07);
+    --font-cjk:"PingFang SC","Hiragino Sans GB","Hiragino Sans","Microsoft YaHei",sans-serif;
+    --font-lat:"SF Pro Display",-apple-system,"Helvetica Neue",Arial,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#11171C; --surface:#1A232A; --surface-2:#212C34;
+      --ink:#E9E6DD; --ink-soft:#9BA7AE; --ink-faint:#6C787F; --line:#2B3841;
+      --indigo:#6FA8D6; --indigo-soft:#1D3040; --kaki:#E1855F; --kaki-soft:#38271F;
+      --moss:#6DB58D; --moss-soft:#1D3228;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#11171C; --surface:#1A232A; --surface-2:#212C34;
+    --ink:#E9E6DD; --ink-soft:#9BA7AE; --ink-faint:#6C787F; --line:#2B3841;
+    --indigo:#6FA8D6; --indigo-soft:#1D3040; --kaki:#E1855F; --kaki-soft:#38271F;
+    --moss:#6DB58D; --moss-soft:#1D3228;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.35);
+  }
+  :root[data-theme="light"]{
+    --paper:#F1EFE8; --surface:#FBFAF6; --surface-2:#F5F2EA;
+    --ink:#1C2A33; --ink-soft:#57646C; --ink-faint:#8A949A; --line:#E0DBCE;
+    --indigo:#285A86; --indigo-soft:#E4ECF3; --kaki:#C0532E; --kaki-soft:#F6E3D8;
+    --moss:#3C7757; --moss-soft:#E2EDE5;
+    --shadow:0 1px 2px rgba(28,42,51,.06),0 6px 18px rgba(28,42,51,.07);
+  }
+
+  *{box-sizing:border-box}
+  body{margin:0}
+  .wrap{
+    max-width:440px; margin:0 auto; background:var(--paper);
+    color:var(--ink); font-family:var(--font-cjk);
+    font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased;
+    padding-bottom:40px; overflow:hidden;
+  }
+  .lat{font-family:var(--font-lat); font-variant-numeric:tabular-nums;}
+
+  .hero{
+    position:relative; padding:30px 22px 24px;
+    background:radial-gradient(120% 90% at 80% 6%, var(--indigo-soft) 0%, transparent 55%),
+      linear-gradient(180deg, var(--surface) 0%, var(--paper) 100%);
+    border-bottom:1px solid var(--line); overflow:hidden;
+  }
+  .hero .volcano{position:absolute; right:-26px; top:-16px; width:196px; height:132px; opacity:.8; pointer-events:none;}
+  .hero .eyebrow, .hero h1{position:relative; z-index:1;}
+  .eyebrow{font-family:var(--font-lat); font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--kaki); font-weight:600; margin-bottom:9px;}
+  h1{margin:0; font-size:31px; line-height:1.12; font-weight:800; text-wrap:balance;}
+  h1 small{display:block; font-size:14.5px; font-weight:600; color:var(--ink-soft); margin-top:8px; letter-spacing:.03em;}
+  .hero-meta{display:flex; flex-wrap:wrap; gap:7px; margin-top:15px;}
+  .pill{display:inline-flex; align-items:center; gap:5px; background:var(--surface); border:1px solid var(--line);
+    padding:5px 11px; border-radius:999px; font-size:12.5px; color:var(--ink-soft); box-shadow:var(--shadow);}
+  .pill b{color:var(--ink); font-weight:700;}
+
+  section{padding:22px 18px 2px;}
+  .sec-title{display:flex; align-items:baseline; gap:8px; margin:0 4px 13px;}
+  .sec-title .n{font-family:var(--font-lat); font-size:12px; letter-spacing:.18em; color:var(--kaki); font-weight:700;}
+  .sec-title h2{margin:0; font-size:19px; font-weight:800;}
+
+  .flight{background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); overflow:hidden;}
+  .flt-row{display:flex; align-items:center; gap:12px; padding:13px 16px;}
+  .flt-row + .flt-row{border-top:1px dashed var(--line);}
+  .flt-code{font-family:var(--font-lat); font-weight:700; font-size:13px; color:#fff; background:var(--indigo); padding:4px 8px; border-radius:7px; white-space:nowrap;}
+  .flt-mid{flex:1; min-width:0;}
+  .flt-route{font-weight:700; font-size:14.5px;}
+  .flt-sub{font-size:12px; color:var(--ink-soft); margin-top:1px;}
+  .flt-time{text-align:right;}
+  .flt-time .t{font-family:var(--font-lat); font-weight:800; font-size:18px; line-height:1;}
+  .flt-time .d{font-size:11px; color:var(--ink-faint); margin-top:3px; font-family:var(--font-lat);}
+
+  .wx-scroll{display:flex; gap:8px; overflow-x:auto; padding:2px 4px 10px;}
+  .wx{flex:0 0 auto; width:86px; background:var(--surface); border:1px solid var(--line); border-radius:13px; padding:11px 8px; text-align:center; box-shadow:var(--shadow);}
+  .wx .day{font-size:11px; color:var(--ink-faint); font-family:var(--font-lat);}
+  .wx .ic{font-size:22px; margin:4px 0 2px; line-height:1;}
+  .wx .tmp{font-family:var(--font-lat); font-weight:700; font-size:14px;}
+  .wx .tmp small{color:var(--ink-faint); font-weight:500;}
+  .wx.rain{border-color:var(--indigo); background:var(--indigo-soft);}
+
+  .daynav{position:sticky; top:0; z-index:20; background:var(--paper); padding:10px 14px; display:flex; gap:7px; overflow-x:auto; border-bottom:1px solid var(--line);}
+  .daynav a{flex:0 0 auto; text-decoration:none; font-family:var(--font-lat); font-weight:700; font-size:12.5px; color:var(--ink-soft); background:var(--surface); border:1px solid var(--line); padding:6px 12px; border-radius:999px;}
+  .daynav a b{color:var(--indigo);}
+
+  .day-card{background:var(--surface); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); overflow:hidden; margin:0 18px 18px; scroll-margin-top:56px;}
+  .day-head{display:flex; align-items:center; gap:12px; padding:15px 16px 13px; background:linear-gradient(180deg,var(--surface-2),var(--surface)); border-bottom:1px solid var(--line);}
+  .day-num{flex:0 0 auto; width:46px; height:46px; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1;
+    font-family:var(--font-lat); font-weight:800; font-size:8px; letter-spacing:.2em; color:rgba(255,255,255,.85);
+    background:linear-gradient(150deg, var(--kaki) 0%, #9a3f20 100%); box-shadow:0 3px 9px rgba(154,63,32,.4), inset 0 1px 0 rgba(255,255,255,.25); padding-top:2px;}
+  .day-num span{font-size:21px; font-weight:800; color:#fff; letter-spacing:0; margin-top:1px; text-shadow:0 1px 2px rgba(0,0,0,.18);}
+  .day-title{flex:1; min-width:0;}
+  .day-title .h{font-weight:800; font-size:16px; line-height:1.25;}
+  .day-title .s{font-size:11.5px; color:var(--ink-soft); margin-top:3px; line-height:1.4;}
+  .day-wx{font-size:11.5px; color:var(--ink-soft); text-align:right; white-space:nowrap; display:flex; flex-direction:column; align-items:flex-end; gap:2px;}
+  .day-wx .ic{font-size:17px;}
+  .day-wx .stp{font-family:var(--font-lat); font-weight:700; font-size:10.5px; color:var(--kaki); background:var(--kaki-soft); padding:1px 7px; border-radius:999px;}
+  .day-adv{padding:10px 16px 0;}
+  .day-adv details.exp{margin-top:0;}
+  .day-adv details.exp summary{color:var(--kaki);}
+  .day-adv details.exp summary::before{content:none;}
+  .adv-grid{display:flex; flex-wrap:wrap; gap:6px; margin:2px 0 8px;}
+  .adv-chip{font-size:11.5px; font-weight:600; color:var(--ink-soft); background:var(--surface); border:1px solid var(--line); padding:3px 9px; border-radius:999px;}
+  .adv-chip b{color:var(--ink);}
+  .wx-live{display:inline-block; margin-top:2px; font-size:11.5px; font-weight:700; color:var(--indigo); text-decoration:none;}
+
+  .route{padding:8px 16px 4px;}
+  .r-item{position:relative; padding-left:40px;}
+  .r-item::before{content:""; position:absolute; left:15px; top:0; bottom:0; width:2px; background:var(--line);}
+  .r-item:first-child::before{top:24px;}
+  .r-item:last-child::before{bottom:auto; height:24px;}
+  .r-pin{position:absolute; left:3px; top:11px; width:26px; height:26px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; z-index:1;
+    font-family:var(--font-lat); font-weight:800; font-size:13px; color:#fff;
+    background:var(--indigo); border:2px solid var(--surface); box-shadow:0 0 0 1px var(--line);}
+  .r-pin.food{background:var(--kaki);}
+  .r-pin.nat{background:var(--moss);}
+  .r-pin.hotel{background:var(--kaki); font-size:13px;}
+  .r-pin.air{background:var(--indigo); font-size:13px;}
+
+  .r-node{padding-top:9px; padding-bottom:9px;}
+  .n-top{display:flex; align-items:center; gap:7px; flex-wrap:wrap;}
+  .n-time{font-family:var(--font-lat); font-size:11px; font-weight:700; color:var(--kaki); letter-spacing:.02em;}
+  .n-name{font-weight:800; font-size:14.5px;}
+  .n-name.hotel{color:var(--kaki);}
+  .n-nav{font-size:11px; font-weight:700; color:var(--indigo); text-decoration:none; background:var(--indigo-soft); padding:2px 8px; border-radius:999px; white-space:nowrap;}
+  .n-jp{display:inline-flex; align-items:center; gap:4px; margin:4px 0 0; font-size:11.5px; font-weight:700; color:var(--indigo); background:var(--indigo-soft); padding:2px 8px; border-radius:6px;}
+  .n-jp::before{content:"🗾"; font-size:10px;}
+  .n-find{font-size:12.5px; color:var(--ink-soft); line-height:1.5; margin-top:4px;}
+  .n-find b{color:var(--ink); font-weight:700;}
+  .tags{display:inline-flex; flex-wrap:wrap; gap:5px; vertical-align:middle;}
+  .tag{font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:999px; white-space:nowrap;}
+  .tag.book{background:var(--kaki-soft); color:var(--kaki);}
+  .tag.queue{background:var(--indigo-soft); color:var(--indigo);}
+  .tag.yen{background:var(--moss-soft); color:var(--moss);}
+  .tag.free{background:var(--surface-2); color:var(--ink-soft); border:1px solid var(--line);}
+
+  /* 展开解说 */
+  details.exp{margin-top:6px; border:1px solid var(--line); border-radius:11px; background:var(--surface-2); overflow:hidden;}
+  details.exp summary{
+    list-style:none; cursor:pointer; padding:7px 12px; font-size:12px; font-weight:700; color:var(--moss);
+    display:flex; align-items:center; gap:6px; -webkit-tap-highlight-color:transparent;
+  }
+  details.exp summary::-webkit-details-marker{display:none;}
+  details.exp summary::before{content:"🎧"; font-size:12px;}
+  details.exp summary::after{content:"▾"; margin-left:auto; color:var(--ink-faint); transition:transform .2s;}
+  details.exp[open] summary::after{transform:rotate(180deg);}
+  details.exp .exp-bd{padding:2px 12px 10px; font-size:12.5px; color:var(--ink-soft); line-height:1.65; border-top:1px dashed var(--line);}
+  details.exp .exp-bd b{color:var(--ink);}
+  details.exp .exp-bd p{margin:7px 0 0;}
+  @media (prefers-reduced-motion:reduce){ details.exp summary::after{transition:none;} }
+
+  /* 交通段 */
+  .r-seg{padding-top:5px; padding-bottom:5px;}
+  .seg-box{background:var(--surface-2); border:1px solid var(--line); border-radius:11px; padding:8px 12px;}
+  .seg-main{font-size:12px; color:var(--ink-soft); line-height:1.55;}
+  .seg-main b{color:var(--ink); font-weight:700;}
+  .seg-sub{font-size:11.5px; color:var(--ink-faint); line-height:1.55; margin-top:4px; padding-top:4px; border-top:1px dashed var(--line);}
+  .seg-sub b{color:var(--kaki); font-weight:700;}
+
+  .gmap{display:flex; align-items:center; justify-content:center; gap:8px; margin:8px 16px 16px; padding:12px; border-radius:13px;
+    background:var(--indigo); color:#fff; font-weight:700; font-size:13.5px; text-decoration:none; box-shadow:var(--shadow); letter-spacing:.01em;}
+  .gmap svg{width:17px; height:17px;}
+  .gmap:active{opacity:.85;}
+
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:4px 16px 6px; margin-bottom:16px;}
+  .row{display:flex; gap:12px; padding:12px 0; border-bottom:1px solid var(--line);}
+  .row:last-child{border-bottom:none;}
+  .row .ic{flex:0 0 26px; font-size:18px; text-align:center; line-height:1.4;}
+  .row .bd{flex:1; min-width:0;}
+  .row .bd .t{font-weight:700; font-size:14px;}
+  .row .bd .d{font-size:12.5px; color:var(--ink-soft); margin-top:2px; line-height:1.5;}
+
+  .steps{display:flex; flex-direction:column; gap:12px;}
+  .step-row{display:grid; grid-template-columns:58px 1fr auto; align-items:center; gap:10px;}
+  .step-lbl{font-family:var(--font-lat); font-weight:800; font-size:12px; color:var(--ink);}
+  .step-lbl small{display:block; font-family:var(--font-cjk); font-weight:600; font-size:10px; color:var(--ink-faint); margin-top:1px;}
+  .step-track{height:16px; background:var(--surface-2); border:1px solid var(--line); border-radius:8px; overflow:hidden;}
+  .step-fill{height:100%; border-radius:7px 0 0 7px; background:linear-gradient(90deg,var(--moss),var(--indigo));}
+  .step-fill.hi{background:linear-gradient(90deg,var(--kaki),#E0663A);}
+  .step-val{text-align:right; white-space:nowrap;}
+  .step-val b{font-family:var(--font-lat); font-weight:800; font-size:13px; color:var(--ink);}
+  .step-val small{display:block; font-size:10px; color:var(--ink-faint); font-family:var(--font-lat);}
+  .step-total{margin-top:4px; padding-top:12px; border-top:1px dashed var(--line); font-size:12.5px; color:var(--ink-soft); line-height:1.6;}
+  .step-total b{color:var(--ink);}
+  .menu-card{background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); overflow:hidden; margin-bottom:14px;}
+  .menu-head{display:flex; align-items:center; gap:11px; padding:12px 15px; background:linear-gradient(180deg,var(--surface-2),var(--surface)); border-bottom:1px solid var(--line);}
+  .menu-ic{font-size:20px; flex:0 0 auto;}
+  .menu-name{font-weight:800; font-size:14.5px;}
+  .menu-sub{font-size:11px; color:var(--ink-soft); margin-top:1px;}
+  .menu-sub .ok{color:var(--moss); font-weight:700;}
+  ul.dish{list-style:none; margin:0; padding:6px 15px 10px;}
+  ul.dish li{display:flex; align-items:baseline; gap:8px; padding:6px 0; border-bottom:1px dashed var(--line); font-size:12.5px;}
+  ul.dish li:last-child{border-bottom:none;}
+  ul.dish .d-jp{font-weight:700; color:var(--ink); white-space:nowrap;}
+  ul.dish .d-cn{color:var(--ink-soft); flex:1; min-width:0;}
+  ul.dish .d-cn .star{color:var(--kaki); font-weight:700;}
+  ul.dish .d-yen{font-family:var(--font-lat); font-size:11.5px; color:var(--ink-faint); white-space:nowrap;}
+  .menu-tip{padding:0 15px 12px; font-size:11.5px; color:var(--ink-soft); line-height:1.55;}
+  .menu-tip b{color:var(--kaki);}
+  /* orderable dish rows */
+  ul.dish li.ord{gap:10px;}
+  .d-info{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px;}
+  .stepper{flex:0 0 auto; display:flex; align-items:center; border:1px solid var(--line); border-radius:999px; background:var(--surface-2); overflow:hidden;}
+  .stepper button{width:30px; height:28px; border:none; background:transparent; color:var(--indigo); font-size:17px; font-weight:800; line-height:1; cursor:pointer; -webkit-tap-highlight-color:transparent;}
+  .stepper button:active{background:var(--indigo-soft);}
+  .stepper .st-q{min-width:22px; text-align:center; font-family:var(--font-lat); font-weight:800; font-size:13px; color:var(--ink);}
+  ul.dish li.sel{background:var(--kaki-soft); border-radius:8px; margin:0 -6px; padding-left:6px; padding-right:6px;}
+  .order-show{display:flex; align-items:center; justify-content:center; gap:8px; width:calc(100% - 30px); margin:2px 15px 14px; padding:11px; border:none; border-radius:12px; background:var(--kaki); color:#fff; font-weight:800; font-size:13.5px; cursor:pointer; -webkit-tap-highlight-color:transparent;}
+  .order-show[disabled]{opacity:.4;}
+  .order-show .os-n{background:rgba(255,255,255,.28); border-radius:999px; padding:1px 9px; font-family:var(--font-lat); min-width:22px;}
+  /* order overlay */
+  .ord-ovl{position:fixed; inset:0; background:rgba(0,0,0,.55); display:flex; align-items:flex-end; justify-content:center; z-index:100;}
+  .ord-ovl[hidden]{display:none;}
+  .ord-box{background:var(--paper); width:100%; max-width:440px; max-height:86vh; overflow-y:auto; border-radius:18px 18px 0 0; padding-bottom:22px; box-shadow:0 -8px 30px rgba(0,0,0,.3);}
+  .ord-top{position:sticky; top:0; background:var(--paper); display:flex; align-items:center; justify-content:space-between; gap:10px; padding:16px 18px 11px; border-bottom:1px solid var(--line); z-index:1;}
+  .ord-shop{font-weight:800; font-size:15px;}
+  .ord-x{flex:0 0 auto; border:none; background:var(--surface-2); width:30px; height:30px; border-radius:50%; font-size:14px; cursor:pointer; color:var(--ink-soft);}
+  .ord-intro{text-align:center; padding:18px 16px 10px; font-size:20px; font-weight:800; color:var(--ink); line-height:1.35;}
+  .ord-intro span{display:block; font-size:12px; font-weight:600; color:var(--ink-soft); margin-top:5px;}
+  .ord-list{list-style:none; margin:0; padding:0 18px;}
+  .ord-list li{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:13px 0; border-bottom:1px solid var(--line);}
+  .ord-list .oj{font-size:19px; font-weight:800; color:var(--ink); line-height:1.25;}
+  .ord-list .oc{font-size:11.5px; color:var(--ink-faint); font-weight:600; margin-top:2px;}
+  .ord-list .oq{font-family:var(--font-lat); font-weight:800; font-size:20px; color:var(--kaki); white-space:nowrap; text-align:right;}
+  .ord-list .oq small{display:block; font-size:11px; font-weight:600; color:var(--ink-faint); margin-top:1px;}
+  .ord-total{display:flex; align-items:baseline; justify-content:space-between; margin:14px 18px 0; padding:12px 14px; background:var(--surface-2); border:1px solid var(--line); border-radius:12px;}
+  .ord-total .lbl{font-size:13px; font-weight:700; color:var(--ink-soft);}
+  .ord-total .amt{font-family:var(--font-lat); font-size:20px; font-weight:800; color:var(--ink);}
+  .ord-total .note{display:block; font-size:10.5px; font-weight:600; color:var(--ink-faint); margin-top:2px; text-align:right;}
+  .ord-foot{text-align:center; margin:16px 18px 0; padding:13px; background:var(--kaki-soft); color:var(--kaki); border-radius:12px; font-size:14px; font-weight:800; line-height:1.5;}
+  .ord-foot small{display:block; color:var(--ink-soft); font-weight:600; font-size:11px; margin-top:3px;}
+  /* clickable restaurant name → menu */
+  .n-name.menu-link{cursor:pointer;}
+  .n-name .ml-badge{display:inline-block; font-size:10px; font-weight:700; color:var(--kaki); background:var(--kaki-soft); padding:1px 6px; border-radius:999px; vertical-align:middle; margin-left:5px; white-space:nowrap;}
+  .menu-launch{display:flex; flex-direction:column; gap:8px;}
+  .ml-btn{display:flex; align-items:center; gap:8px; width:100%; text-align:left; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:var(--surface); box-shadow:var(--shadow); font-family:var(--font-cjk); font-size:14px; font-weight:700; color:var(--ink); cursor:pointer; -webkit-tap-highlight-color:transparent;}
+  .ml-btn::after{content:"必点 ›"; margin-left:auto; font-size:11.5px; font-weight:700; color:var(--kaki);}
+  .ml-btn:active{background:var(--surface-2);}
+  /* menu modal */
+  .menu-ovl{position:fixed; inset:0; background:rgba(0,0,0,.55); display:flex; align-items:flex-end; justify-content:center; z-index:90;}
+  .menu-ovl[hidden]{display:none;}
+  .menu-box{background:var(--paper); width:100%; max-width:440px; max-height:88vh; overflow-y:auto; border-radius:18px 18px 0 0; padding-bottom:16px; box-shadow:0 -8px 30px rgba(0,0,0,.3);}
+  .menu-note{padding:12px 16px; font-size:12px; color:var(--ink-soft); line-height:1.5; background:var(--surface-2); border-bottom:1px solid var(--line);}
+  .menu-note b{color:var(--kaki);}
+  #menuList{padding:6px 16px 4px;}
+  .menu-box .order-show{margin:6px 16px 8px; width:calc(100% - 32px);}
+  /* menu modal (wraps a menu-card) */
+  .menu-modal{position:fixed; inset:0; background:rgba(0,0,0,.55); display:flex; align-items:flex-end; justify-content:center; z-index:90;}
+  .menu-modal[hidden]{display:none;}
+  .mm-box{background:var(--surface); width:100%; max-width:440px; max-height:90vh; overflow-y:auto; border-radius:18px 18px 0 0; box-shadow:0 -8px 30px rgba(0,0,0,.35); position:relative;}
+  .mm-close{position:sticky; top:0; z-index:3; height:46px; display:flex; justify-content:flex-end; padding:8px 10px 4px; background:var(--surface); border-bottom:1px solid var(--line);}
+  .mm-close button{border:none; background:var(--surface-2); width:34px; height:34px; border-radius:50%; font-size:14px; color:var(--ink-soft); cursor:pointer; box-shadow:var(--shadow); pointer-events:auto;}
+  .mm-box .menu-card{margin:0 0 -4px; border:none; box-shadow:none; border-radius:0; background:transparent;}
+  .mm-box .menu-head{margin-top:0;}
+  .must-pick{margin:0 15px 12px; padding:13px 14px; border:1px solid color-mix(in srgb,var(--kaki) 35%,var(--line));
+    border-radius:14px; background:linear-gradient(135deg,var(--kaki-soft),var(--surface));}
+  .must-pick .mp-title{display:flex; align-items:center; gap:7px; color:var(--kaki); font-size:14px; font-weight:800; margin-bottom:7px;}
+  .must-pick .mp-title::before{content:"必点"; padding:2px 7px; border-radius:999px; background:var(--kaki); color:#fff; font-size:10px; letter-spacing:.08em;}
+  .must-pick p{margin:0; color:var(--ink); font-size:12.5px; line-height:1.7;}
+  .must-pick p + p{margin-top:5px; padding-top:5px; border-top:1px dashed color-mix(in srgb,var(--kaki) 25%,var(--line)); color:var(--ink-soft);}
+  .must-pick b{color:var(--ink);}
+  .dish::before{content:"想加菜再看"; display:block; padding:3px 15px 7px; color:var(--ink-faint); font-size:10px; font-weight:700; letter-spacing:.12em;}
+  footer{text-align:center; padding:22px 20px 6px; color:var(--ink-faint); font-size:11.5px; line-height:1.7;}
+  footer .lat{color:var(--ink-soft);}
+  .app-tools{display:flex; align-items:center; gap:7px; padding:10px 18px; position:sticky; top:0; z-index:20;
+    background:color-mix(in srgb,var(--paper) 88%,transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--line);}
+  .app-status{margin-right:auto; font-size:11.5px; font-weight:700; color:var(--moss);}
+  .app-btn{border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px;
+    padding:6px 10px; font:700 12px/1 var(--font-cjk); cursor:pointer; box-shadow:var(--shadow);}
+  .app-btn[hidden]{display:none;}
+  .today-card{margin:14px 18px 0; padding:15px 16px; border-radius:17px; color:#fff;
+    background:linear-gradient(135deg,#285A86,#173B5B); box-shadow:0 8px 22px rgba(40,90,134,.25);}
+  .today-kicker{font-family:var(--font-lat); font-size:10px; font-weight:800; letter-spacing:.16em; opacity:.72;}
+  .today-main{display:flex; align-items:end; gap:10px; margin-top:5px;}
+  .today-copy{flex:1; min-width:0;}
+  .today-title{font-size:18px; font-weight:800; line-height:1.3;}
+  .today-sub{font-size:11.5px; opacity:.78; margin-top:3px;}
+  .today-alert{margin-top:10px; padding:8px 10px; border-radius:10px; background:rgba(255,255,255,.13); font-size:11.5px; font-weight:700; line-height:1.5;}
+  .today-go{border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.14); color:#fff; border-radius:999px; padding:8px 12px; font:800 12px/1 var(--font-cjk); cursor:pointer; white-space:nowrap;}
+  .reserve-grid{display:grid; gap:9px;}
+  .reserve-card{padding:13px 14px; border:1px solid var(--line); border-radius:15px; background:var(--surface); box-shadow:var(--shadow);}
+  .reserve-top{display:flex; align-items:center; gap:9px;}
+  .reserve-icon{font-size:21px;}
+  .reserve-name{font-weight:800; line-height:1.25;}
+  .reserve-meta{font-size:11.5px; color:var(--kaki); font-weight:700; margin-top:2px;}
+  .reserve-jp{margin:9px 0; padding:8px 10px; border-radius:10px; background:var(--surface-2); font-size:13px; font-weight:700; line-height:1.55;}
+  .reserve-actions{display:flex; gap:7px;}
+  .reserve-actions button,.reserve-actions a{flex:1; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--ink); padding:7px 8px; text-align:center; text-decoration:none; font:700 11.5px/1 var(--font-cjk); cursor:pointer;}
+  .preset-order{width:100%; margin-top:9px; border:none; border-radius:11px; padding:10px; background:var(--kaki); color:#fff; font:800 12.5px/1 var(--font-cjk); cursor:pointer;}
+  .phrase-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .phrase{min-height:76px; padding:10px; border:1px solid var(--line); border-radius:13px; background:var(--surface); color:var(--ink); text-align:left; cursor:pointer; box-shadow:var(--shadow);}
+  .phrase b{display:block; font-size:12.5px; line-height:1.4;}.phrase span{display:block; margin-top:4px; color:var(--kaki); font-size:10.5px; font-weight:700;}
+  .phrase-ovl{position:fixed; inset:0; z-index:120; display:flex; align-items:center; justify-content:center; padding:22px; background:rgba(10,16,20,.82);}
+  .phrase-ovl[hidden]{display:none;}.phrase-sheet{width:100%; max-width:420px; padding:26px 20px; border-radius:20px; background:var(--surface); text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.4);}
+  .phrase-jp{font-size:27px; font-weight:800; line-height:1.5; color:var(--ink);}.phrase-reading{margin-top:12px; color:var(--kaki); font:700 14px/1.6 var(--font-lat);}.phrase-cn{margin-top:10px; color:var(--ink-soft); font-size:14px;}
+  .phrase-actions{display:flex; justify-content:center; gap:8px; margin-top:22px;}.phrase-speak,.phrase-close{border:none; border-radius:999px; padding:10px 18px; font:800 13px/1 var(--font-cjk); cursor:pointer;}
+  .phrase-speak{background:var(--indigo); color:#fff;}
+  .phrase-close{margin:0; background:var(--kaki); color:#fff;}
+  .pass-callout{margin:0 18px 13px; padding:13px 14px; border:1px solid color-mix(in srgb,var(--moss) 35%,var(--line)); border-radius:14px; background:linear-gradient(135deg,var(--moss-soft),var(--surface));}
+  .pass-callout .pc-title{font-size:14px; font-weight:800; color:var(--moss);}.pass-callout p{margin:5px 0 0; font-size:11.5px; line-height:1.6; color:var(--ink-soft);}.pass-callout b{color:var(--ink);}
+  .pass-callout>summary{cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:8px}.pass-callout>summary::-webkit-details-marker{display:none}.pass-callout>summary::after{content:'＋'; font-size:18px}.pass-callout[open]>summary::after{content:'－'}
+  .tested-badge{display:inline-flex; align-items:center; gap:5px; margin:0 0 8px; padding:4px 9px; border-radius:999px; background:var(--kaki-soft); color:var(--kaki); font-size:10.5px; font-weight:800; letter-spacing:.03em;}
+  .pitfall-card{border:1px solid color-mix(in srgb,var(--kaki) 42%,var(--line)); background:linear-gradient(145deg,var(--kaki-soft),var(--surface)); border-radius:17px; box-shadow:var(--shadow); padding:13px 14px 9px;}
+  .pitfall-card .lead{font-size:12.5px; color:var(--ink-soft); margin:0 0 7px;}.pitfall-card .lead b{color:var(--ink);}
+  .pitfall-card>summary{cursor:pointer; list-style:none; font-size:14px; font-weight:900; display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:5px;}
+  .pitfall-card>summary::-webkit-details-marker{display:none}.pitfall-card>summary::after{content:'＋'; color:var(--kaki); font-size:18px}.pitfall-card[open]>summary::after{content:'－'}
+  .day-tasks{margin:12px 14px 2px; padding:11px 12px; border-radius:14px; background:var(--kaki-soft); border:1px solid color-mix(in srgb,var(--kaki) 30%,var(--line));}
+  .day-tasks-title{font-size:11px; font-weight:900; letter-spacing:1.2px; color:var(--kaki); margin-bottom:6px;}
+  .day-tasks ul{list-style:none; margin:0; padding:0; display:grid; gap:5px;}
+  .day-tasks li{font-size:12.5px; line-height:1.45; color:var(--ink-soft); padding-left:20px; position:relative;}
+  .day-tasks li::before{content:'□'; position:absolute; left:0; top:-1px; color:var(--kaki); font-size:16px; font-weight:900;}
+  .day-tasks b{color:var(--ink);}
+  .pitfall-list{display:grid; gap:0; margin:0; padding:0; list-style:none;}
+  .pitfall-list li{position:relative; padding:7px 0 7px 23px; border-top:1px dashed color-mix(in srgb,var(--kaki) 25%,var(--line)); font-size:12px; line-height:1.5; color:var(--ink-soft);}
+  .pitfall-list li::before{content:"!"; position:absolute; left:0; top:8px; width:15px; height:15px; border-radius:50%; display:grid; place-items:center; background:var(--kaki); color:#fff; font:800 10px/1 var(--font-lat);}
+  .pitfall-list b{color:var(--ink);}
+  .tram-map{margin-top:8px; display:grid; gap:7px;}
+  .tram-line{display:grid; grid-template-columns:56px 1fr; gap:8px; align-items:center; font-size:11.5px;}
+  .tram-no{font-weight:800; color:#fff; background:var(--indigo); border-radius:8px; padding:5px 6px; text-align:center;}.tram-no.two{background:var(--kaki);}
+  .tram-path{padding:6px 8px; border:1px dashed var(--line); border-radius:8px; color:var(--ink-soft); background:var(--surface);}.tram-path b{color:var(--ink);}
+  .field-grid{display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:8px;}
+  .field-note{padding:9px; border:1px solid var(--line); border-radius:10px; background:var(--surface); font-size:11.5px; color:var(--ink-soft); line-height:1.45;}.field-note b{display:block; color:var(--ink); font-size:12px; margin-bottom:2px;}
+  @media (max-width:360px){.field-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <svg class="volcano" viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="vg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="var(--kaki)"/><stop offset="1" stop-color="#8f3a1e"/>
+        </linearGradient>
+        <linearGradient id="smk" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="var(--kaki)" stop-opacity=".5"/><stop offset="1" stop-color="var(--kaki)" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <circle cx="196" cy="40" r="31" fill="var(--kaki)" opacity=".13"/>
+      <circle cx="196" cy="40" r="17" fill="var(--kaki)" opacity=".22"/>
+      <path d="M0 150 L46 110 Q76 92 106 110 L150 150 Z" fill="var(--indigo)" opacity=".12"/>
+      <path d="M122 150 L186 106 Q210 90 234 106 L240 110 L240 150 Z" fill="var(--indigo)" opacity=".15"/>
+      <path d="M140 58 C133 43 152 37 144 21 C139 10 152 5 149 -6" stroke="url(#smk)" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <path d="M74 150 L128 60 Q140 47 152 60 L206 150 Z" fill="url(#vg)"/>
+      <path d="M128 60 Q140 48 152 60 L162 77 Q140 68 118 77 Z" fill="#fff" opacity=".13"/>
+      <path d="M140 64 L126 150 M140 64 L154 150 M140 64 L116 126 M140 64 L166 128" stroke="#7d3219" stroke-width="1.4" opacity=".3" fill="none"/>
+    </svg>
+    <div class="eyebrow">Kyushu · 6 Days</div>
+    <h1>九州六日<small>鹿儿岛 × 福冈 · 每天从酒店出发 · 点 🎧 有解说</small></h1>
+    <div class="hero-meta">
+      <span class="pill lat"><b>7/13</b>&nbsp;–&nbsp;<b>7/18</b>&nbsp;2026</span>
+      <span class="pill">✈️ 福冈进出 <b>FUK</b></span>
+      <span class="pill">🚄 新干线 + 电车</span>
+      <span class="pill">✓ <b>2026.07 本人实测</b></span>
+    </div>
+  </header>
+
+  <nav class="app-tools" aria-label="应用工具">
+    <span class="app-status" id="appStatus">● 行程可离线</span>
+    <button class="app-btn" id="installApp" type="button" hidden>装到桌面</button>
+    <button class="app-btn" id="themeToggle" type="button" aria-label="切换明暗主题">◐ 主题</button>
+  </nav>
+
+  <div class="today-card" id="todayCard">
+    <div class="today-kicker">TODAY MODE · JAPAN TIME</div>
+    <div class="today-main"><div class="today-copy"><div class="today-title" id="todayTitle">正在定位今天的行程</div><div class="today-sub" id="todaySub">以日本时间自动判断</div></div><button class="today-go" id="todayGo" type="button">查看今天</button></div><div class="today-alert" id="todayAlert">🧳 行李原则：先寄存，再开逛</div>
+  </div>
+
+  <section>
+    <div class="sec-title"><span class="n">FLIGHTS</span><h2>航班</h2></div>
+    <div class="flight">
+      <div class="flt-row">
+        <span class="flt-code">9C6609</span>
+        <div class="flt-mid"><div class="flt-route">上海浦东 → 福冈</div><div class="flt-sub">去程 · 出关取行李约 1 小时</div></div>
+        <div class="flt-time"><div class="t">09:55</div><div class="d">7/13 一 落地</div></div>
+      </div>
+      <div class="flt-row">
+        <span class="flt-code">9C6538</span>
+        <div class="flt-mid"><div class="flt-route">福冈 → 上海浦东</div><div class="flt-sub">返程 · 最晚 15:30 出发去机场</div></div>
+        <div class="flt-time"><div class="t">18:00</div><div class="d">7/18 六 起飞</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="field-pitfalls">
+    <div class="sec-title"><span class="n">QUICK CHECK</span><h2>出发前 30 秒速查</h2></div>
+    <details class="pitfall-card">
+      <summary><span>⚠️ 本次旅行最重要的踩坑总结</span><span class="tested-badge">本人实测</span></summary>
+      <p class="lead">详细动作已经放进每天的“今日任务”。这里仅供出发前快速复习。</p>
+      <ul class="pitfall-list">
+        <li><b>D1：</b>国际线无地铁；JR Pass 找专门柜台；喜来登接驳要穿地下通道。</li>
+        <li><b>D2：</b>市电看编号 + 终点；观光巴士终点换车；到站先拍时刻表。</li>
+        <li><b>D3：</b>保留指宿、只删砂蒸；行李寄酒店就要预留折返时间。</li>
+        <li><b>D4–D5：</b>店铺约 11 点开；牛肠锅同汤底且量大；热门咖啡别死等。</li>
+        <li><b>全程：</b>Suica 可坐鹿儿岛市电；实体 Visa + 现金优先，Apple Pay 只补充。</li>
+      </ul>
+    </details>
+  </section>
+
+  <section>
+    <div class="sec-title"><span class="n">WEATHER</span><h2>六日天气</h2></div>
+    <div class="wx-scroll">
+      <div class="wx"><div class="day">7/13 MON</div><div class="ic">🌦</div><div class="tmp">32<small>/26°</small></div></div>
+      <div class="wx"><div class="day">7/14 TUE</div><div class="ic">☀️</div><div class="tmp">31<small>/25°</small></div></div>
+      <div class="wx"><div class="day">7/15 WED</div><div class="ic">⛅</div><div class="tmp">32<small>/25°</small></div></div>
+      <div class="wx"><div class="day">7/16 THU</div><div class="ic">🌧</div><div class="tmp">30<small>/25°</small></div></div>
+      <div class="wx rain"><div class="day">7/17 FRI</div><div class="ic">🌧</div><div class="tmp">27<small>/25°</small></div></div>
+      <div class="wx"><div class="day">7/18 SAT</div><div class="ic">🌤</div><div class="tmp">31<small>/24°</small></div></div>
+    </div>
+  </section>
+
+  <nav class="daynav">
+    <a href="#d1"><b>D1</b> 落地</a>
+    <a href="#d2"><b>D2</b> 樱岛</a>
+    <a href="#d3"><b>D3</b> 转场</a>
+    <a href="#d4"><b>D4</b> 大名天神</a>
+    <a href="#d5"><b>D5</b> 雨天</a>
+    <a href="#d6"><b>D6</b> 返程</a>
+  </nav>
+
+  <section style="padding-bottom:0;">
+    <div class="sec-title"><span class="n">ROUTES</span><h2>每日路线</h2></div>
+  </section>
+
+  <!-- ============ DAY 1 ============ -->
+  <article class="day-card" id="d1">
+    <div class="day-head">
+      <div class="day-num">DAY<span>01</span></div>
+      <div class="day-title"><div class="h">落地 → 杀去鹿儿岛</div><div class="s">7/13 一 · ✈️福冈 → 🚄 → 🏨天文馆 → 觅食</div></div>
+      <div class="day-wx"><div class="ic">🌦</div>32/26°<div class="stp">🚶 ~5,500</div></div>
+    </div>
+    <div class="day-tasks"><div class="day-tasks-title">TODAY · 今日先完成</div><ul>
+      <li><b>机场：</b>国际线出门向右找免费接驳，国内线再走去 K13 地铁站。</li>
+      <li><b>博多：</b>认准 JR KYUSHU RAIL PASS 专柜先取号，顺手买駅弁；新干线走 Pass / 指定席票，别同时刷 Suica。</li>
+      <li><b>鹿儿岛：</b>Tourist Information Center 买纸质 CUTE，先别刮日期；再穿地下通道找东 21 号 / 3 号站台。</li>
+    </ul></div>
+    <div class="day-adv"><details class="exp"><summary>🌡️ 今日穿什么 · 要不要防晒</summary><div class="exp-bd">
+      <div class="adv-grid"><span class="adv-chip">👕 <b>轻薄短袖</b></span><span class="adv-chip">☂️ 备折叠伞</span><span class="adv-chip">🧴 有太阳薄涂防晒</span><span class="adv-chip">👟 好走的鞋</span></div>
+      <p>落地日，闷热为主、偶有阵雨，大半天在车上/室内。穿<b>最透气的短袖短裤</b>，傍晚天文馆逛吃走路多，鞋要舒服。<a class="wx-live" href="https://tenki.jp/forecast/9/50/8880/46201/" target="_blank" rel="noopener">🔗 查鹿儿岛实时天气 →</a></p>
+    </div></details></div>
+    <div class="route">
+      <div class="r-item r-node">
+        <span class="r-pin air">✈</span>
+        <div class="n-top"><span class="n-time">09:55</span><span class="n-name">福冈机场落地</span><a class="n-nav" href="https://www.google.com/maps/search/福岡空港国際線ターミナル" target="_blank" rel="noopener">📍导航</a></div>
+        <div class="n-jp">福岡空港 · 国際線ターミナル</div>
+        <div class="n-find"><span class="tested-badge">✓ 本人实测</span><br>国际线<b>没有地铁站</b>。出关取行李后到 1F 到达层，走出航站楼，沿车道边<b>向右走到较靠右的「国内線・地下鉄」连络巴士站</b>；它没有特别醒目地大写“免费”，认准航站楼图标和 <b>国内線</b> 字样。免费接驳约 10 分钟到国内线。<a class="n-nav" href="https://www.fukuoka-airport.jp/en/access/bus2.html" target="_blank" rel="noopener">官方站点图</a></div>
+      </div>
+      <div class="r-item r-seg">
+        <div class="seg-box">
+          <div class="seg-main">🚌 国际线免费接驳 → 国内线下车后按「地下鉄」步行 3–5 分 → 🚇 <b>蓝色机场线</b>「福岡空港 K13 → 博多 K11」两站 → 🚄 <b>みずほ/さくら</b> 约 1h20</div>
+          <div class="seg-sub">💡 现场机场线标识是<b>蓝色</b>，不要死盯 Google Maps 的配色。返程若打车，可直接定位「福岡空港 国際線ターミナル」，不用先绕国内线。</div>
+        </div>
+      </div>
+      <div class="r-item r-node">
+        <span class="r-pin">JR</span>
+        <div class="n-top"><span class="n-name">博多站 · JR Pass 专门柜台</span><a class="n-nav" href="https://www.google.com/maps/search/JR+KYUSHU+RAIL+PASS+Counter+Hakata" target="_blank" rel="noopener">📍导航</a></div>
+        <div class="n-jp">JR KYUSHU RAIL PASS Counter · 先取号</div>
+        <div class="n-find"><span class="tested-badge">✓ 本人实测</span><br>别随便排普通「みどりの窓口」。进 JR 博多站后找写着 <b>JR KYUSHU RAIL PASS</b> 的外国游客专门柜台，先在入口取号机拿号码，再等屏幕叫号；准备好护照、购买凭证和想坐的车次。等待时去站内买一份<b>駅弁</b>，中午在新干线上吃，抵达鹿儿岛就不用饿着拖箱赶路。</div>
+      </div>
+      <div class="r-item r-seg">
+        <div class="seg-box"><div class="seg-main">🧳 两人一大一小不用宅急便：退房后优先寄存酒店；必须用车站柜时，<b>大箱放大型柜、小箱放中型柜</b>。</div></div>
+      </div>
+      <div class="r-item r-node">
+        <span class="r-pin hotel">🏨</span>
+        <div class="n-top"><span class="n-time">14:30</span><span class="n-name hotel">Check in · 喜来登</span><a class="n-nav" href="https://www.google.com/maps/search/シェラトン鹿児島" target="_blank" rel="noopener">📍导航</a></div>
+        <div class="n-jp">シェラトン鹿児島 · 鹿児島中央駅免费接驳</div>
+        <div class="n-find"><span class="tested-badge">✓ 本人实测</span><br><b>不要只在眼前的东口找车。</b>从鹿儿岛中央站沿地下通道穿到马路对面的巴士站区域，找<b>东 21 号「鹿児島中央ターミナルビル」</b>；官方说明为 Terminal Building <b>3 号站台</b>，喜来登免费车约每 30 分钟一班。<a class="n-nav" href="https://www.google.com/maps/search/鹿児島中央ターミナルビル+バス乗り場" target="_blank" rel="noopener">站台定位</a></div>
+        <details class="exp"><summary>展开解说</summary><div class="exp-bd">
+          <p><b>鹿儿岛喜来登</b>是 2023 年新开的高层酒店，高层能同时看到市区和樱岛——办入住时可以问问有没有<b>樱岛景观房(桜島ビュー)</b>，清晨看火山冒烟绝了。</p>
+          <p>接驳车站台藏得比酒店彩蛋还深：记住<b>地下通道 → 马路对面 → 巴士总站</b>三连。若班次衔接不上，直接打车去酒店更省体力。</p>
+        </div></details>
+      </div>
+      <div class="r-item r-seg">
+        <div class="seg-box"><div class="seg-main">🚶 拱廊步行 5 分</div></div>
+      </div>
+      <div class="r-item r-node">
+        <span class="r-pin food">1</span>
+        <div class="n-top"><span class="n-time">18:00</span><span class="n-name menu-link" data-open="mm-tenmonkan">🍖 天文馆觅食首战 <span class="ml-badge">📖菜单</span></span><a class="n-nav" href="https://www.google.com/maps/search/天文館むじゃき本店" target="_blank" rel="noopener">📍导航</a></div>
+        <div class="n-jp">白熊＝しろくま @ むじゃき本店</div>
+        <div class="n-find">落地日轻装上阵：<b>黑豚炸猪排</b>（川久/丸一等，走进去就吃）+ 招牌 <b>白熊刨冰🐻‍❄️</b>。<span class="tags"><span class="tag queue">免预约·随到随吃</span></span></div>
+        <details class="exp"><summary>展开解说</summary><div class="exp-bd">
+          <p><b>天文馆(天文館)</b>是南九州最大的繁华街，名字来自江户时代岛津藩主建的天文观测所。带顶棚的拱廊街，下雨也不怕。</p>
+          <p><b>黑豚</b>认准「六白黒豚」——鹿儿岛萨摩黑猪，六处白毛（四蹄+鼻+尾），肉甜脂香。涮锅蘸生蛋液是本地吃法；名店 <b>あぢもり</b>（黑豚涮锅发祥店）、<b>寿庵</b>、<b>黒福多</b>。</p>
+          <p><b>白熊刨冰</b>1949 年诞生于むじゃき：炼乳刨冰上摆水果，俯视像白熊脸。招牌份量巨大，两人点一份「ベビー白熊」刚好。</p>
+        </div></details>
+      </div>
+    </div>
+    <a class="gmap" href="https://www.google.com/maps/dir/福岡空港/鹿児島中央駅/天文館" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+      用 Google 地图看今天路线
+    </a>
+  </article>
+
+  <!-- ============ DAY 2 ============ -->
+  <article class="day-card" id="d2">
+    <div class="day-head">
+      <div class="day-num">DAY<span>02</span></div>
+      <div class="day-title"><div class="h">樱岛火山 · 满血暴走</div><div class="s">7/14 二 · 🏨 → 🌋樱岛 → 🐋水族馆 → 仙巌园 → 🏨</div></div>
+      <div class="day-wx"><div class="ic">☀️</div>31/25°<div class="stp">🚶 ~13,000</div></div>
+    </div>
+    <div class="day-tasks"><div class="day-tasks-title">TODAY · 今日先完成</div><ul>
+      <li><b>出门：</b>刮开纸质 CUTE 的 7/14；只坐市电也可直接刷 Suica。</li>
+      <li><b>上车：</b>市电同时核对 1 / 2 系统、车头终点和行驶方向。</li>
+      <li><b>樱岛：</b>渡轮乌冬点 All Topping／全部のせ；按「游客中心/足汤 → 赤水 → 汤之平」逐站往上玩，别先冲山顶。</li>
+      <li><b>环线：</b>Island View / City View 到终点必须下车，继续坐要等下一班。</li>
+    </ul></div>
+    <div class="day-adv"><details class="exp"><summary>🌡️ 今日穿什么 · 要不要防晒（暴走日！）</summary><div class="exp-bd">
+      <div class="adv-grid"><span class="adv-chip">👕 速干短袖</span><span class="adv-chip">☀️ <b>防晒必涂+补涂</b></span><span class="adv-chip">🧢 帽子墨镜</span><span class="adv-chip">💧 大量补水</span></div>
+      <p>全程<b>最好天气也最晒</b>——樱岛火山口零遮荫。<b>SPF50 出门涂、午后补一次</b>；帽子墨镜小风扇齐上，带够水或便利店买 Pocari 补盐；足汤记得带小毛巾。今天走 ~1.3万步，穿最舒服的鞋。<a class="wx-live" href="https://tenki.jp/forecast/9/50/8880/46201/" target="_blank" rel="noopener">🔗 查鹿儿岛实时天气 →</a></p>
+    </div></details></div>
+    <details class="pass-callout"><summary class="pc-title">🎫 展开 CUTE 购买方法与市电简图</summary><p><span class="tested-badge">✓ 本人实测</span><br><b>覆盖：</b>市电 + 市营巴士 + City View + Island View + 樱岛渡轮，当天不限次数；坐得多比单刷 Suica 更省。</p><p><b>怎么买：</b>D1 抵达鹿儿岛中央站时，在站内 Tourist Information Center 买纸质 CUTE；先别刮日期，D2 早上使用前刮开 <b>7/14</b>。市电<b>从后门上、前门下</b>，下车向司机出示票面即可。电子版需要现场联网，不如纸票稳。</p><p><b>别买错：</b>¥500 的券只管 Island View 岛内巴士，不能坐市电和渡轮。</p><div class="tram-map" aria-label="鹿儿岛市电方向简图"><div class="tram-line"><div class="tram-no">1 系统</div><div class="tram-path"><b>鹿児島駅前 ↔ 天文館通 ↔ 郡元 ↔ 谷山</b><br>去天文馆、郡元、谷山方向先看终点。</div></div><div class="tram-line"><div class="tram-no two">2 系统</div><div class="tram-path"><b>鹿児島駅前 ↔ 天文館通 ↔ 鹿児島中央駅前 ↔ 郡元</b><br>去中央站重点看 2 系统，但仍要确认行驶方向。</div></div></div><p><b>防坐反口诀：</b>车辆或站牌左上角看 1 / 2 系统，再读车头终点；Google Maps 只辅助，现场站牌 + 系统编号 + 终点方向三项对上再上车。</p></details>
+    <div class="route">
+      <div class="r-item r-node">
+        <span class="r-pin hotel">🏨</span>
+        <div class="n-top"><span class="n-time">09:00</span><span class="n-name hotel">喜来登 出发</span></div>
+      </div>
+      <div class="r-item r-seg">
+        <div class="seg-box">
+          <div class="seg-main">🚊 市電 →「水族館口」10分 ＋ 🚶5分 ＋ 🚢 桜島フェリー 15分 <b>¥200</b></div>
+          <div class="seg-sub">🕐 <b>班次</b>：渡轮白天约 <b>15-20 分一班</b>，24 小时运航，不用查时刻随到随上。<b>引导</b>：不买票直接上船，<b>下船在樱岛侧付款</b>（现金或 IC）。船上乌冬值得吃，别只点普通版，直接说 <b>All Topping／全部のせ</b>，配料齐全才是完整版。</div>
+        </div>
+      </div>
+      <div class="r-item r-node">
+        <span class="r-pin nat">1</span>
+        <div class="n-top"><span class="n-name">🌋 樱岛 · Island View 逐站往上玩</span><a class="n-nav" href="https://www.kagoshima-yokanavi.jp/transportation/10415" target="_blank" rel="noopener">🚌 官方线路</a></div>
+        <div class="n-jp">ビジターセンター／足湯 → 赤水展望広場 → 湯之平展望所</div>
+        <div class="n-find">从港口上车后按环线方向<b>一站站往上玩</b>：先在游客中心下车逛展、泡足汤，再搭下一班去赤水展望广场，最后到最高点汤之平展望台；看完顺着环线回港。<b>不要第一程直接坐到汤之平</b>，否则再想补前面的景点，只能回到港口重新坐一圈。<span class="tags"><span class="tag yen">CUTE 可用</span><span class="tag free">逐站先拍时刻表</span></span></div>
+        <details class="exp"><summary>展开解说</summary><div class="exp-bd">
+          <p><b>樱岛</b>是日本最活跃的火山之一，至今每天小规模喷烟。1914 年大喷发的熔岩把它和对岸大隅半岛连成了半岛——所以它其实已经不是"岛"了。</p>
+          <p><b>正确顺序：</b>游客中心／溶岩なぎさ公园足汤 → 赤水展望广场 → 汤之平展望台 → 桜島港。Island View 是单向环线，先低后高一路玩上去最顺；鸟岛展望所等中间站按现场班次和体力加，不要为了集邮耽误回程。</p>
+          <p><b>汤之平展望台</b>海拔 373m，是游客能到的离火山口最近的点，看北岳的沟壑肌理最震撼。它应该放在岛内游览的最后一站，而不是第一站。</p>
+          <p><span class="tested-badge">✓ 本人实测重点避坑</span><br><b>Island View 和 City View 都是环线，但到终点必须下车</b>，不能赖在原车上继续下一圈；想继续坐要重新等下一班。网上和 Google Maps 的时间不一定与现场完全一致。</p>
+          <p>每到游客中心、赤水展望广场或汤之平，<b>第一件事先拍站牌时刻表</b>，再用下一班车时间倒推停留多久。地图负责告诉你景点在哪，现场时刻表负责让你回得去。</p>
+          <p><b>足汤</b>在溶岩なぎさ公园，全长约 100m，面对锦江湾泡脚，记得带小毛巾。</p>
+        </div></details>
+      </div>
+      <div class="r-item r-seg">
+        <div class="seg-box"><div class="seg-main">🚢 渡轮返市区 · <b>下船步行 2 分就是水族馆</b></div></div>
+      </div>
+      <div class="r-item r-node">
+        <span class="r-pin nat">2</span>
+        <div class="n-top"><span class="n-time">13:00</span><span class="n-name">🐋 鹿儿岛水族馆</span><a class="n-nav" href="https://www.google.com/maps/search/いおワールドかごしま水族館" target="_blank" rel="noopener">📍导航</a></div>
+        <div class="n-jp">いおワールド かごしま水族館（桜島桟橋横）</div>
+        <div class="n-find">就在渡轮码头旁边。进馆先去 1F 海豚池看 <b>13:15「いるかの時間」</b>（约15分），看完快速逛重点，<b>14:25 前离馆</b>去仙巌园。若到馆已迟就跳过表演，别为海豚牺牲后半程。<span class="tags"><span class="tag yen">入馆 ¥1,500</span><span class="tag free">13:15 海豚</span></span></div>
+        <details class="exp"><summary>展开解说</summary><div class="exp-bd">
+          <p>主打<b>锦江湾的黑潮生态</b>：镇馆的黑潮大水槽里有<b>鲸鲨</b>悠哉巡游（鹿儿岛方言叫它「ユウユウ」）。</p>
+          <p><b>海豚水路</b>是特色——水族馆外面的运河直通大海，海豚在开放水道里训练，不买票在岸边也能偶遇；馆内「いるかの時間」当天确认场次为 13:15。</p>
+          <p>馆内全空调，正午最热的时段躲在这儿看鱼，等 15 点凉快点再去仙巌园，完美错峰。逛 1.5h 刚好。</p>
+        </div></details>
+      </div>
+      <div class="r-item r-seg">
+        <div class="seg-box">
+          <div class="seg-main">🚌 まち巡りバス「かごしま水族館前 → 仙巌園前」约 20分</div>
+          <div class="seg-sub">🕐 <b>班次</b>：约 30 分一班，一日券 ¥500 顺路景点随便跳。</div>
+        </div>
+      </div>
+      <div class="r-item r-node">
+        <span class="r-pin nat">3</span>
+        <div class="n-top"><span class="n-time">15:00</span><span class="n-name">📸 仙巌园</span><a class="n-nav" href="https://www.google.com/maps/search/仙巌園" target="_blank" rel="noopener">📍导航</a></div>
+        <div class="n-jp">仙巌園＝せんがんえん（「仙巌園前」下車）</div>
+        <div class="n-find">日式名园正对樱岛，随手明信片。<b>至少留 2–3 小时</b>，不要塞成 40 分钟匆忙打卡。若当天时间不够，宁可删掉水族馆，把仙巌园作为唯一核心。<span class="tags"><span class="tag yen">入园 ¥1,600</span><span class="tag free">16:30停止入场</span></span></div>
+        <details class="exp"><summary>展开解说</summary><div class="exp-bd">
+          <p><b>仙巌园</b>建于 1658 年，是统治萨摩 700 年的岛津家别邸。最牛的设计是"借景"——把整座樱岛当作庭园的假山、锦江湾当作池塘，气魄拉满。</p>
+          <p>园内的<b>反射炉遗迹</b>是世界文化遗产（明治工业革命遗产），旁边尚古集成馆讲萨摩藩怎么偷偷搞近代化。</p>
+          <p>必吃<b>ぢゃんぼ餅（两棒饼）</b>：插两根竹签的烤年糕，甜酱油味，配抹茶看火山，值回票价。</p>
+        </div></details>
+      </div>
+      <div class="r-item r-seg">
+        <div class="seg-box"><div class="seg-main">🚌 まち巡りバス返「天文館」约 30分</div></div>
+      </div>
+      <div class="r-item r-node">
+        <span class="r-pin food">4</span>
+        <div class="n-top"><span class="n-time">19:00</span><span class="n-name menu-link" data-open="mm-gyuissai">🔥 鹿儿岛黑牛烤肉 <span class="ml-badge">📖菜单</span></span><a class="n-nav" href="https://www.google.com/maps/search/鹿児島市千日町12-12+牛一彩" target="_blank" rel="noopener">📍导航</a></div>
+        <div class="n-jp">牛一彩 天文館店 · 千日町12-12 KLGビル1F</div>
+        <div class="n-find">暴走一天，晚上用 <b>A5 鹿儿岛黑牛</b>犒劳自己。<span class="tags"><span class="tag yen">✅ 已订 19:00 · 2名</span><span class="tag book">留意店家电话/邮件确认</span></span></div>
+        <details class="exp"><summary>展开解说</summary><div class="exp-bd">
+          <p><b>鹿儿岛黑牛(鹿児島黒牛)</b>是"和牛奥运会"（全国和牛能力共进会）的<b>日本第一</b>——在产地吃冠军和牛，价格却比东京温柔一大截。</p>
+          <p><b>点法引导</b>：先来<b>タン塩(盐舌)</b>开场 → <b>カルビ(五花)</b>、<b>ロース(里脊)</b>主力 → 预算够上<b>特上/希少部位拼盘</b>最划算。烤和牛别烤过，表面变色带焦边就翻。配芋烧酎，解腻一绝。</p>
+          <p><b>预约</b>：让喜来登前台帮订「ぎゅういっさい てんもんかんてん」，或 Tabelog/ぐるなび 网上订。备胎：同区还有烤肉名店可让前台推荐，实在没位就转战<b>黑豚炸猪排+拉面</b>。</p>
+          <p>🍜 <b>宵夜彩蛋</b>：吃完不够，天文馆的<b>鹿儿岛拉面</b>（こむらさき/豚とろ）和现炸<b>萨摩鱼饼</b>还开着，白熊刨冰当甜点收官。</p>
+        </div></details>
+      </div>
+      <div class="r-item r-node">
+        <span class="r-pin hotel">🏨</span>
+        <div class="n-top"><span class="n-name hotel">回酒店</span></div>
+      </div>
+    </div>
+    <a class="gmap" href="https://www.google.com/maps/dir/鹿児島市天文館/鹿児島港桜島フェリーターミナル/桜島港フェリーターミナル/桜島ビジターセンター/赤水展望広場/湯之平展望所/桜島港フェリーターミナル/いおワールドかごしま水族館/仙巌園/鹿児島市天文館" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+      用 Google 地图看今天路线
+    </a>
+  </article>
+
+  <!-- ============ DAY 3 ============ -->
+  <article class="day-card" id="d3">
+    <div class="day-head">
+      <div class="day-num">DAY<span>03</span></div>
+      <div class="day-title"><div class="h">指宿轻松半日 → 转场福冈</div><div class="s">7/15 三 · 🏨 → 指宿 → 🚄博多 → 运河城 → 中洲屋台路过</div></div>
+      <div class="day-wx"><div class="ic">⛅</div>32/25°<div class="stp">🚶 ~7,000</div></div>
+    </div>
+    <div class="day-tasks"><div class="day-tasks-title">TODAY · 今日先完成</div><ul>
+      <li><b>行李二选一：</b>寄酒店就留 45–60 分钟折返；想直接上车就用大型柜 + 中型柜。</li>
+      <li><b>指宿：</b>保留海边、足汤和午饭，只删除砂蒸；Suica 只到喜入，往返用 JR Pass / 纸票。</li>
+      <li><b>到福冈：</b>蓝色机场线姪浜方向 K11 → K09；带行李走中洲川端 4 号电梯口。</li>
+      <li><b>晚上：</b>运河城至少逛 1.5 小时；19:00 往中洲走，19:15 左右路过屋台，但闷热又不方便找厕所，本次不坐。</li>
+    </ul></div>
+    <div class="day-adv"><details class="exp"><summary>🌡️ 今日穿什么 · 要不要防晒</summary><div class="exp-bd">
+      <div class="adv-grid"><span class="adv-chip">👕 轻便换洗</span><span class="adv-chip">🧴 <b>防晒照涂</b></span><span class="adv-chip">🎒 理好行李</span></div>
+      <p>转场日，多云闷热。<b>7 月九州 UV 极强，多云也穿透</b>，防晒别偷懒。砂蒸已从实测版删除，不用再背换洗衣物、冲澡和换装，把时间留给指宿散步与午饭。<a class="wx-live" href="https://tenki.jp/forecast/9/50/8880/46201/" target="_blank" rel="noopener">🔗 查鹿儿岛实时天气 →</a></p>
+    </div></details></div>
+    <div class="route">
+      <div class="r-item r-node">
+        <span class="r-pin hotel">🏨</span>
+        <div class="n-top"><span class="n-name hotel">喜来登退房 → 鹿儿岛中央站寄存行李</span></div>
+        <div class="n-jp">方案 A：酒店寄存后折返取件｜方案 B：鹿児島中央駅大型柜 + 中型柜</div>
+        <div class="n-find"><span class="tested-badge">✓ 本人实测</span><br>两个人一大一小不用宅急便。退房后<b>优先请酒店寄存</b>，但指宿返程后必须从鹿儿岛中央站去喜来登取件、再回车站，给这次往返留 <b>45–60 分钟</b>。若想回来直接上新干线，就在出发前把大箱放大型柜、小箱放中型柜；满柜再问人工寄存。</div>
+      </div>
+      <div class="r-item r-node">
+        <span class="r-pin nat">1</span>
+        <div class="n-top"><span class="n-name">指宿轻松半日 · 不做砂蒸</span><a class="n-nav" href="https://www.google.com/maps/search/指宿駅" target="_blank" rel="noopener">📍导航</a></div>
+        <div class="n-jp">指宿駅周边散步 · 足湯 · 温たまらん丼</div>
+        <div class="n-find">保留指宿，但删除砂蒸、冲洗和换衣流程。到站后走走海边或站前足汤，中午吃温泉蛋盖饭 / 流水素面，按返程车次回鹿儿岛中央。<span class="tags"><span class="tag yen">JR Pass / 纸票</span><span class="tag free">轻松半日</span></span></div>
+        <details class="exp"><summary>展开解说（车次与时间账）</summary><div class="exp-bd">
+          <p>🚆 <b>车次引导</b>：鹿児島中央 → 指宿，首选观光特急 <b>「指宿のたまて箱(玉手箱号)」</b>约 50 分，一天 3 往返、<b>需订指定席</b>（头天在窗口订好）；赶不上就坐普通车约 1h15，约 30-60 分一班。</p>
+          <p>⏰ <b>时间账</b>：8 点退房 → 寄存行李 → 早班到指宿 → 站前 / 海边轻松走 + 午饭 → 预留 15 分钟回站。砂蒸删除后至少省下冲洗、换衣和往返砂乐的时间，但仍要围绕真实返程班次倒推。</p>
+          <p>🎫 <b>JR Pass 不因删除砂蒸自动失去价值</b>：是否购买仍按博多 ↔ 鹿儿岛新干线 + 鹿儿岛 ↔ 指宿 JR 的总票价核算；只有整个指宿都取消，才需要重新比较是否还值得。</p>
+        </div></details>
+      </div>
+      <div class="r-item r-seg">
+        <div class="seg-box">
+          <div class="seg-main">🚄 新幹線「鹿児島中央 → 博多」1h20 约 <b>¥10,450</b> → 🚇 地下鉄 →「中洲川端」</div>
+          <div class="seg-sub">🕐 指宿返程后建议坐 <b>14:00–14:30</b> 的新干线，并预订大件行李空间附近座位。行李放酒店时，车次必须再往后留出 45–60 分钟取件缓冲；想赶 14 点档就用车站寄存柜。到博多后跟随蓝色「空港線」标识，坐<b>姪浜方向</b>「博多 K11 → 中洲川端 K09」两站；一大一小懒得搬时直接打车。</div>
+        </div>
+      </div>
+      <div class="r-item r-node">
+        <span class="r-pin hotel">🏨</span>
+        <div class="n-top"><span class="n-time">16:30</span><span class="n-name hotel">Check in · canvas 中洲</span><a class="n-nav" href="https://www.google.com/maps/search/ザロイヤルパークキャンバス福岡中洲" target="_blank" rel="noopener">📍导航</a></div>
+        <div class="n-jp">ザ ロイヤルパーク キャンバス 福岡中洲 · 中洲川端駅 3号出口</div>
+        <div class="n-find"><span class="tested-badge">✓ 位置已纠正</span><br>酒店在<b>中洲川端站与那珂川河边</b>，不是博多站或运河城南侧。从博多坐机场线到中洲川端，3 号出口步行约 2–4 分；带行李可走有电梯的 4 号出口。博多站打车约 8–10 分钟。</div>
+        <details class="exp"><summary>展开解说</summary><div class="exp-bd">
+          <p><b>canvas 福冈中洲</b>是设计系酒店，最大卖点是<b>顶楼露台酒吧</b>——正对那珂川和中洲霓虹，日落时分上去喝一杯，屋台的灯笼一盏盏亮起来，福冈夜景第一排。</p>
+          <p>中洲屋台和<b>堂吉诃德中洲店</b>都能步行到；中洲店面积偏小，适合夜间补货，不适合期待一次买齐。要集中采购，优先去天神店。</p>
+        </div></details>
+      </div>
+      <div class="r-item r-seg">
+        <div class="seg-box"><div class="seg-main">🚶 canvas → 博多运河城约 15–20 分 / 🚕 约 5–10 分</div><div class="seg-sub">中洲 Donki 店小，只适合夜间临时补货；今晚把时间优先留给运河城。</div></div>
+      </div>
+      <div class="r-item r-node">
+        <span class="r-pin nat">2</span>
+        <div class="n-top"><span class="n-time">17:30</span><span class="n-name">🏙 博多运河城 · 正式逛</span><a class="n-nav" href="https://www.google.com/maps/search/キャナルシティ博多" target="_blank" rel="noopener">📍导航</a></div>
+        <div class="n-jp">キャナルシティ博多</div>
+        <div class="n-find"><span class="tested-badge">✓ 本人实测推荐</span><br>运河城实际比预期好逛，不该只当成喷泉打卡点。商场空间、店铺和餐饮都值得留时间，转场抵达福冈后的傍晚放这里刚好。<span class="tags"><span class="tag free">建议留 1.5–2 小时</span><span class="tag yen">室内有空调和厕所</span></span></div>
+        <details class="exp"><summary>展开实测玩法</summary><div class="exp-bd">
+          <p>先看中庭和喷泉，再按喜欢的楼层慢慢逛；累了直接在商场里吃饭、休息。这里不是“十分钟路过”，而是能舒舒服服消磨一个傍晚的综合商场。</p>
+          <p>刚从鹿儿岛转场到福冈，这一站的优势尤其明显：<b>有空调、有厕所、吃饭选择集中</b>，比在盛夏街头为了打卡硬坐屋台轻松很多。</p>
+        </div></details>
+      </div>
+      <div class="r-item r-seg">
+        <div class="seg-box"><div class="seg-main">🚶 19:00 从运河城往中洲方向走，沿路会看到屋台陆续出摊</div><div class="seg-sub">17:30 到达后刚好留足 1.5 小时；路过时看现场温度、排队和厕所位置，不舒服就继续走，不必因为“来都来了”硬吃。</div></div>
+      </div>
+      <div class="r-item r-node">
+        <span class="r-pin food">3</span>
+        <div class="n-top"><span class="n-time">19:15</span><span class="n-name">🏮 中洲屋台 · 路过看看</span><a class="n-nav" href="https://www.google.com/maps/search/中洲屋台" target="_blank" rel="noopener">📍导航</a></div>
+        <div class="n-jp">中洲屋台（なかす やたい）· 那珂川沿い</div>
+        <div class="n-find"><span class="tested-badge">✓ 本人实测避坑</span><br>19 点左右从运河城往中洲走时会遇到街边屋台，但盛夏坐着很热，附近也不方便找厕所，所以这次<b>没有尝试，只路过看看</b>。<span class="tags"><span class="tag queue">高温时跳过</span><span class="tag yen">厕所不方便</span></span></div>
+        <details class="exp"><summary>展开解说</summary><div class="exp-bd">
+          <p>红灯笼亮起来确实很有福冈气氛，适合沿河散步时看看、拍照；但“看起来热闹”和“坐下来舒服”是两件事。</p>
+          <p>如果天气凉爽、刚好有空位并且已经解决厕所问题，可以现场再决定；否则就在运河城或中洲、天神找有空调和洗手间的室内餐厅，不把屋台当必须完成的任务。</p>
+        </div></details>
+      </div>
+    </div>
+    <a class="gmap" href="https://www.google.com/maps/dir/シェラトン鹿児島/鹿児島中央駅/指宿駅/鹿児島中央駅/シェラトン鹿児島/鹿児島中央駅/博多駅/ザロイヤルパークキャンバス福岡中洲/キャナルシティ博多/中洲" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+      用 Google 地图看今天路线
+    </a>
+  </article>
+
+  <!-- ============ DAY 4 ============ -->
+  <article class="day-card" id="d4">
+    <div class="day-head">
+      <div class="day-num">DAY<span>04</span></div>
+      <div class="day-title"><div class="h">福冈实测选物线 + 海滨日落</div><div class="s">7/16 四 · 大名・今泉・药院连续逛 → 大濠 → 百道 → 中洲</div></div>
+      <div class="day-wx"><div class="ic">🌧</div>30/25°<div class="stp">🚶 ~11,000</div></div>
+    </div>
+    <div class="day-tasks"><div class="day-tasks-title">TODAY · 今日先完成</div><ul>
+      <li><b>上午：</b>买手店多在 11 点左右开，先早餐、咖啡或公园，别守卷帘门。</li>
+      <li><b>购物：</b>大名、今泉和药院很近，今天合成一段连续步行线；再从药院打车去大濠。</li>
+      <li><b>天神：</b>地下街本身就很好逛；PARCO 部分店可叠店铺折扣和免税，本馆 6F 的 KEEN 选货也更全。</li>
+      <li><b>交通：</b>市区线路基本刷 Suica；公交坐得多的日子分别核算，可比较数字 6 小时 / 24 小时券或纸质 1 日券，别让约 ¥200 一次的小票一路叠罗汉。</li>
+      <li><b>海边：</b>大濠到百道直接打车；先看云量，想下海就带换洗衣服。</li>
+      <li><b>晚饭：</b>おおやま两人通常选同汤底；基础套餐已够大，提前到可问能否早入场。</li>
+    </ul></div>
+    <div class="day-adv"><details class="exp"><summary>🌡️ 今日穿什么 · 要不要防晒</summary><div class="exp-bd">
+      <div class="adv-grid"><span class="adv-chip">👕 轻便逛街装</span><span class="adv-chip">☂️ <b>必带伞（雨 50%）</b></span><span class="adv-chip">🧴 海边补防晒</span><span class="adv-chip">🩳 下海带换洗</span></div>
+      <p>降水 50%，<b>伞必带</b>。白天大名/天神多在室内商场、有棚拱廊，不太淋；百道海风很温柔，但体感仍然热，出发前同时看<b>降雨与云量</b>，云层厚时大概率看不到完整日落。逛街脚程 ~1.1 万步，鞋要舒服。<a class="wx-live" href="https://tenki.jp/forecast/9/43/8210/40130/" target="_blank" rel="noopener">🔗 查福冈实时天气 →</a></p>
+    </div></details></div>
+    <div class="route">
+      <div class="r-item r-node">
+        <span class="r-pin hotel">🏨</span>
+        <div class="n-top"><span class="n-name hotel">canvas 中洲 出发</span></div>
+      </div>
+      <div class="r-item r-seg">
+        <div class="seg-box"><div class="seg-main">🚇 中洲川端 → 天神 1 站 / 🚶 步行 15分（睡到自然醒再出门）</div></div>
+      </div>
+      <div class="r-item r-node">
+        <span class="r-pin food">1</span>
+        <div class="n-top"><span class="n-time">11:00</span><span class="n-name">👗 大名・今泉・药院连续逛</span><a class="n-nav" href="https://www.google.com/maps/dir/CABaN+福岡/LE+LABO+福岡/COFFEE+COUNTY+FUKUOKA/ALSO+MOONSTAR/BBB+POTTERS" target="_blank" rel="noopener">📍路线</a></div>
+        <div class="n-jp">大名（だいみょう）→ 今泉（いまいずみ）→ 薬院（やくいん）</div>
+        <div class="n-find"><span class="tested-badge">✓ 本人实测</span><br>福冈很多服装店和买手店接近 <b>11:00</b> 才开门，早上先吃早餐或喝咖啡，别太早开逛。<span class="tags"><span class="tag free">11点后开逛</span></span></div>
+        <details class="exp"><summary>展开解说</summary><div class="exp-bd">
+          <p><b>大名、今泉、药院本来就是相连的街区</b>，不用拆成两天、也不用在地铁里来回折返。按 <b>CABaN → LE LABO → COUNTY COFFEE → ALSO Moonstar → BBB POTTERS</b> 一路往南逛即可。</p>
+          <div class="field-grid"><div class="field-note"><b>CABaN</b>整整两层，是本次最喜欢的店之一；不只服装，还有生活日用选品。</div><div class="field-note"><b>LE LABO 街边店</b>比商场柜台更有品牌氛围，适合顺路闻香。</div><div class="field-note"><b>ALSO Moonstar</b>九州本地硫化鞋品牌，放进药院段刚好。</div><div class="field-note"><b>BBB POTTERS</b>药院附近的双层生活杂货店，适合慢逛。</div></div>
+          <p>咖啡别硬排：<b>REC COFFEE</b>热门时段可能等位，时间紧就跳过；这次实测更喜欢 <b>COFFEE COUNTY</b> 的风味，直接放在这段中途休息。</p>
+        </div></details>
+      </div>
+      <div class="r-item r-seg">
+        <div class="seg-box"><div class="seg-main">🚶 大名 → 天神/今泉 → 药院，全程是连续街区；Wakaba 和 SHIRO 就夹在途中</div></div>
+      </div>
+      <div class="r-item r-node">
+        <span class="r-pin food">2</span>
+        <div class="n-top"><span class="n-time">13:00</span><span class="n-name">🛍 天神补给 + Wakaba 炸猪排</span><a class="n-nav" href="https://www.google.com/maps/search/とんかつ+わか葉+天神" target="_blank" rel="noopener">📍导航</a></div>
+        <div class="n-jp">天神（てんじん）· PARCO・大丸・地下街</div>
+        <div class="n-find"><span class="tested-badge">✓ 本人实测推荐</span><br><b>天神地下街本身就很好逛</b>，服装、杂货、餐饮集中，天气热或下雨时尤其舒服，别把它只当成从地铁钻去商场的过道。<b>PARCO 不少参与免税的店，在店铺折扣后还能按各店规则办理消费税免税</b>，实际到手价可能比集合店和机场免税店更低。<span class="tags"><span class="tag free">室内好逛</span><span class="tag yen">免税带护照</span></span></div>
+        <details class="exp"><summary>展开解说</summary><div class="exp-bd">
+          <p><b>天神地下街</b>店铺密度高、动线完整，服装和生活杂货都能慢慢逛；盛夏有空调、雨天不用打伞，是正式购物点，不是交通连接线。</p>
+          <p><a class="n-nav" href="https://www.google.com/maps/search/福岡PARCO" target="_blank" rel="noopener">📍福冈 PARCO</a> <a class="n-nav" href="https://www.google.com/maps/search/ONE+FUKUOKA+BLDG" target="_blank" rel="noopener">📍ONE FUKUOKA BLDG</a><br>两边都和天神地下动线衔接，逛地下街时顺路上楼即可。<b>PARCO 先看各店折扣牌，再带护照询问该店能否免税</b>；官方说明没有统一免税柜台，手续因店而异。符合条件时叠加下来常常比机场更划算。化妆品集合店在两处互相比价，堂吉诃德要集中买齐则优先天神店。</p>
+          <p>👟 <b>福冈 PARCO 本馆 6F MURASAKI SPORTS 的 KEEN 选货</b>比 AMU Plaza 博多店更值得看，款式和尺码相对齐全，实测不少鞋折后约<b>人民币 400 元左右</b>，价格很漂亮；最终金额仍按当日折扣、尺码和汇率为准。</p>
+          <p><b>博多运河城已安排在 D3 正式逛</b>；今天的购物主线仍是大名、药院与大濠周边，不重复绕回去。</p>
+        </div></details>
+      </div>
+      <div class="r-item r-node">
+        <span class="r-pin food">🧴</span>
+        <div class="n-top"><span class="n-time">14:15</span><span class="n-name">SHIRO 岩田屋店 · 顺路必买</span><a class="n-nav" href="https://www.google.com/maps/search/SHIRO+岩田屋店" target="_blank" rel="noopener">📍导航</a></div>
+        <div class="n-jp">岩田屋本店 本館1F 化粧品 · 10:00–20:00 · TAX-FREE</div>
+        <div class="n-find">就在天神购物动线里，从天神站步行约 5 分，<b>不需要额外绕路</b>。香水、护肤、彩妆都全；热门香型建议出发前在 SHIRO 官网商品页点「店舗在庫を確認する」。<span class="tags"><span class="tag free">D4 首选</span><span class="tag yen">Suica/信用卡可付</span></span></div>
+      </div>
+      <div class="r-item r-seg">
+        <div class="seg-box"><div class="seg-main">🚶 沿今泉一路走到药院收尾 → 从药院短程打车去 BIOTOP / 大濠公园约 10–15 分</div><div class="seg-sub">大名到药院不值得专门钻地铁；两区合并步行，逛完再一次性向大濠移动最顺。</div></div>
+      </div>
+      <div class="r-item r-node">
+        <span class="r-pin nat">3</span>
+        <div class="n-top"><span class="n-time">15:30</span><span class="n-name">大濠公园选物路线</span><a class="n-nav" href="https://www.google.com/maps/dir/BIOTOP+FUKUOKA/ARTS%26SCIENCE+Fukuoka" target="_blank" rel="noopener">📍路线</a></div>
+        <div class="n-jp">大濠公園周边</div>
+        <div class="n-find">药院两家已经在前一段逛完；到这里按体力选 <b>BIOTOP → ARTS&amp;SCIENCE</b>，不要求全收集。</div>
+        <details class="exp"><summary>展开实测店铺</summary><div class="exp-bd">
+          <div class="field-grid"><div class="field-note"><b>BIOTOP</b>靠近大濠公园，空间与选品都很好。</div><div class="field-note"><b>ARTS&amp;SCIENCE</b>大濠周边；二楼若没开放感，主动问工作人员。</div></div>
+          <p><b>AMU Plaza 博多 KEEN</b> 店面偏小，鞋款和尺码不一定齐，别把最后买鞋希望全押在返程日。</p>
+        </div></details>
+      </div>
+      <div class="r-item r-seg">
+        <div class="seg-box">
+          <div class="seg-main">🚕 大濠公园周边 → 百道海滨公园，<b>实测只建议直接打车</b></div>
+          <div class="seg-sub">地铁下车后仍要走很远，逛了一天再折腾接驳不划算；上车直接定位「シーサイドももち海浜公園」。</div>
+        </div>
+      </div>
+      <div class="r-item r-node">
+        <span class="r-pin nat">4</span>
+        <div class="n-top"><span class="n-time">18:30</span><span class="n-name">🌅 百道海滨公园 · 福冈塔日落</span><a class="n-nav" href="https://www.google.com/maps/search/百道浜海浜公園+福岡タワー" target="_blank" rel="noopener">📍导航</a></div>
+        <div class="n-jp">百道浜（ももちはま）海浜公園 · 福岡タワー</div>
+        <div class="n-find"><span class="tested-badge">✓ 本人实测</span><br>这里最适合放空，但日落很吃云量：<b>云多时大概率看不到</b>。想下海记得带换洗衣服；不下海就在附近超市买饮料，坐沙滩吹风。<span class="tags"><span class="tag free">免费·免预约</span><span class="tag yen">先看天气和云量</span></span></div>
+        <details class="exp"><summary>展开解说</summary><div class="exp-bd">
+          <p><b>百道海滨公园</b>是福冈市民的看海后花园，白色沙滩、マリゾン和福冈塔构成经典海景线。公共交通的最后一段太费脚，<b>从大濠直接打车</b>才是实测后的省力解。</p>
+          <p>海风很温柔，坐着很放松，但盛夏仍然热。可以先去附近超市买水或饮料，再带到沙滩慢慢坐；海边烧烤摊价格偏高，而且烧烤口味很咸，不建议专门把晚饭押在这里。</p>
+          <p>想踩水或下海，包里先放<b>换洗衣服</b>。出发前看实时天气时别只看“下不下雨”，还要看云量：云层很厚，即使没下雨也大概率没有完整日落；把这里当放松海边，而不是必须交作业的日落机位。</p>
+        </div></details>
+      </div>
+      <div class="r-item r-seg">
+        <div class="seg-box"><div class="seg-main">🚕 日落后直接打车去 おおやま 约 20–30分 ｜ 公交约 35–45分</div><div class="seg-sub">⏰ 19:29 日落，看完即走；最晚 19:35 上车，为 20:30 预约留缓冲。</div></div>
+      </div>
+      <div class="r-item r-node">
+        <span class="r-pin food">4</span>
+        <div class="n-top"><span class="n-time">20:30</span><span class="n-name menu-link" data-open="mm-ooyama">🍲 晚餐 · 牛肠锅 おおやま <span class="ml-badge">📖菜单</span></span><a class="n-nav" href="https://www.google.com/maps/search/博多もつ鍋おおやま+本店+呉服町" target="_blank" rel="noopener">📍导航</a></div>
+        <div class="n-jp">博多もつ鍋 おおやま 本店（川端・祇園/呉服町 · 离酒店几步）</div>
+        <div class="n-find">福冈销量第一的牛肠锅，营业到 23:00，<b>20:30 从容</b>，就在中洲酒店旁。<span class="tags"><span class="tag yen">✅ 已订 20:30·2人·席のみ</span><span class="tag book">现点·马肉单点可跳过</span></span></div>
+        <details class="exp"><summary>展开解说</summary><div class="exp-bd">
+          <p><b>牛肠锅(もつ鍋)</b>是福冈灵魂锅物：牛小肠肥糯 + 成山的韭菜卷心菜，汤底选<b>味噌</b>（浓郁首推）或酱油。收尾必点<b>ちゃんぽん麺</b>下锅吸饱汤汁。</p>
+          <p><b>おおやま</b>是福冈县销量 No.1，全席掘りごたつ（挖地暖桌）个室，本店在呉服町、离你中洲酒店走几步。看完百道日落回来吃、吃完溜达回房，动线完美。</p>
+          <p>这样你 D5 かわ屋鸡皮串、D4 牛肠锅——博多<b>两大锅+名物串</b>全吃到，不撞菜。</p>
+          <p><span class="tested-badge">✓ 本人实测点单避坑</span><br>两个人同桌通常要选<b>同一种汤底或套餐</b>；套餐量很大，普通食量选最便宜的基础款就够，一个人吃完整套会很撑。若比预约时间早到，可以礼貌问「早めに入れますか？」——店里有空时可能提前安排。</p>
+          <p>订「席のみ」到店现点最灵活：点 <b>もつ鍋</b>（味噌/酱油/水炊风）+ 一两样小菜，收尾再看胃容量决定是否加 <b>ちゃんぽん面</b>。</p>
+        </div></details>
+      </div>
+      <div class="r-item r-seg">
+        <div class="seg-box"><div class="seg-main">🚶/🚇 回中洲川端 就在酒店边</div></div>
+      </div>
+      <div class="r-item r-node">
+        <span class="r-pin hotel">🏨</span>
+        <div class="n-top"><span class="n-name hotel">回酒店</span></div>
+      </div>
+    </div>
+    <a class="gmap" href="https://www.google.com/maps/dir/中洲/大名+福岡/天神地下街/福岡PARCO/ONE+FUKUOKA+BLDG/薬院/大濠公園/福岡タワー/中洲" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+      用 Google 地图看今天路线
+    </a>
+  </article>
+
+  <!-- ============ DAY 5 ============ -->
+  <article class="day-card" id="d5">
+    <div class="day-head">
+      <div class="day-num">DAY<span>05</span></div>
+      <div class="day-title"><div class="h">面包庭园 · 晚上吃鸡皮串</div><div class="s">7/17 五 · 🏨 → 🥐Dacomecca → 友泉亭 → 酒店休息 → 🍢かわ屋</div></div>
+      <div class="day-wx"><div class="ic">🌧</div>27/25°<div class="stp">🚶 ~7,500</div></div>
+    </div>
+    <div class="day-tasks"><div class="day-tasks-title">TODAY · 今日先完成</div><ul>
+      <li><b>上午：</b>Dacomecca 吃早餐，再去友泉亭喝抹茶看庭园。</li>
+      <li><b>巴士：</b>同时看线路号和终点；Google 到站时间只作参考，下车前记得按铃。</li>
+      <li><b>下午：</b>药院已经并入 D4，今天回中洲休息，不再重复逛同一片。</li>
+      <li><b>晚饭：</b>19:00 かわ屋已预约；到店前先打开下方中文串物菜单。</li>
+    </ul></div>
+    <div class="day-adv"><details class="exp"><summary>🌡️ 今日穿什么 · 要不要防晒</summary><div class="exp-bd">
+      <div class="adv-grid"><span class="adv-chip">🧥 <b>薄长袖（今天最凉）</b></span><span class="adv-chip">☂️ 必带伞（中雨）</span><span class="adv-chip">👟 防水鞋</span><span class="adv-chip">🧴 防晒可省</span></div>
+      <p>全天<b>最凉 + 中雨</b>，室内动线为主（面包房/庭园/咖啡/鸡皮串）。<b>伞必带、鞋别穿布面</b>；室内冷气足，备件薄长袖搭着。防晒基本可省。<a class="wx-live" href="https://tenki.jp/forecast/9/43/8210/40130/" target="_blank" rel="noopener">🔗 查福冈实时天气 →</a></p>
+    </div></details></div>
+    <div class="route">
+      <div class="r-item r-node">
+        <span class="r-pin hotel">🏨</span>
+        <div class="n-top"><span class="n-name hotel">canvas 中洲 出发</span></div>
+      </div>
+      <div class="r-item r-seg">
+        <div class="seg-box"><div class="seg-main">🚶 徒歩约 15分 / 🚇 一站到博多駅（雨大走川端通拱廊+博多站地下道）</div></div>
+      </div>
+      <div class="r-item r-node">
+        <span class="r-pin food">1</span>
+        <div class="n-top"><span class="n-time">09:00</span><span class="n-name">🥐 Dacomecca 早餐</span><a class="n-nav" href="https://www.google.com/maps/search/DACOMECCA+博多" target="_blank" rel="noopener">📍导航</a></div>
+        <div class="n-jp">ダコメッカ（博多駅 博多口 步行3分）</div>
+        <div class="n-find">炉端烧面包房，8:00 开门，早去款式最全。<span class="tags"><span class="tag queue">排队即可</span></span></div>
+        <details class="exp"><summary>展开解说</summary><div class="exp-bd">
+          <p><b>DACOMECCA</b> 是博多的排队面包房：店里有<b>炭烤炉台</b>，食材现场炭火炙烤再夹进面包——概念叫"炉端焼ベーカリー"，全日本罕见。</p>
+          <p>推荐：炭烤培根蛋三明治、咖喱面包，配店内咖啡。有<b>モーニングプレート早餐盘</b>份量惊人。拿托盘夹子自选，结账说「イートイン」= 店内吃。</p>
+        </div></details>
+      </div>
+      <div class="r-item r-seg">
+        <div class="seg-box">
+          <div class="seg-main">🚌 博多駅前 → 西鉄バス「友泉亭」站 约 25分 / ☔ 雨大直接打车 15分 约 ¥1,800</div>
+          <div class="seg-sub">🕐 <b>引导</b>：博多站前坐往「片江営業所」等方向的西鉄巴士到「友泉亭」下车步行 5 分。上车前核对<b>线路号 + 终点方向</b>；从中门上车先刷 Suica，车内坐哪里都可以；下车前按铃，停稳后从前门下车时再刷一次 Suica。Google 时间只作参考，乘客上下车会让实际到站变慢；不用提前挤到门边，大家会让、司机也会等。</div>
+        </div>
+      </div>
+      <div class="r-item r-node">
+        <span class="r-pin nat">2</span>
+        <div class="n-top"><span class="n-time">11:00</span><span class="n-name">🍵 友泉亭公园</span><a class="n-nav" href="https://www.google.com/maps/search/友泉亭公園" target="_blank" rel="noopener">📍导航</a></div>
+        <div class="n-jp">友泉亭公園＝ゆうせんてい</div>
+        <div class="n-find">池泉回游式日本庭园，在大広間榻榻米上喝抹茶看雨打池面——<b>雨天反而是加分项</b>。<span class="tags"><span class="tag yen">入园 ¥200 · 抹茶+和菓子 ¥500</span><span class="tag free">免预约</span></span></div>
+        <details class="exp"><summary>展开解说</summary><div class="exp-bd">
+          <p>原是江户时代<b>筑前黑田藩主的别庄</b>，福冈市第一座池泉回游式庭园。名气远小于太宰府，游客少，是本地人藏着的静处。</p>
+          <p>玩法：进<b>大広間</b>点一份抹茶+季节和菓子（¥500），跪坐在榻榻米上，整面敞开的障子正对大池——雨点打在池面、锦鲤游过，比晴天更有味道。拍照构图：榻榻米边缘做前景框住庭园。</p>
+        </div></details>
+      </div>
+      <div class="r-item r-seg">
+        <div class="seg-box"><div class="seg-main">🚕 友泉亭 → 中洲酒店约 20分；下午回房休息、整理战利品</div></div>
+      </div>
+      <div class="r-item r-node">
+        <span class="r-pin hotel">3</span>
+        <div class="n-top"><span class="n-time">14:00</span><span class="n-name hotel">回 canvas 休息</span><a class="n-nav" href="https://www.google.com/maps/search/THE+ROYAL+PARK+CANVAS+福岡中洲" target="_blank" rel="noopener">📍导航</a></div>
+        <div class="n-jp">ザ ロイヤルパーク キャンバス 福岡中洲</div>
+        <div class="n-find">D4 已把大名、今泉、药院合成一条连续购物线。今天下午留白，回酒店歇脚；想动一动就只在川端通或河边短走。<span class="tags"><span class="tag free">不重复跑药院</span></span></div>
+        <details class="exp"><summary>展开解说</summary><div class="exp-bd">
+          <p>友泉亭回来后可以洗澡、充电、整理购物袋。博多运河城在 D3 已正式安排；如果当时没逛够，今天下午也可以从酒店过去补逛。</p>
+          <p><b>18:15 左右出发</b>去今泉最稳，既不会在店门口罚站，也给 19:00 预约留足堵车缓冲。</p>
+        </div></details>
+      </div>
+      <div class="r-item r-seg">
+        <div class="seg-box"><div class="seg-main">🚕 18:15 从酒店 → かわ屋今泉店约 10–15分</div></div>
+      </div>
+      <div class="r-item r-node">
+        <span class="r-pin food">4</span>
+        <div class="n-top"><span class="n-time">19:00</span><span class="n-name menu-link" data-open="mm-kawaya">🍢 かわ屋 鸡皮串 <span class="ml-badge">📖菜单</span></span><a class="n-nav" href="https://www.google.com/maps/search/かわ屋+今泉+福岡" target="_blank" rel="noopener">📍导航</a></div>
+        <div class="n-jp">かわ屋 今泉店（今泉 · 靠近天神南/药院）</div>
+        <div class="n-find">日文串名看不懂很正常，别再全点一遍做排除法：下方已经按<b>中文部位 + 口感</b>翻好。<span class="tags"><span class="tag yen">✅ 已订 19:00 · 2人 · 吧台</span></span></div>
+        <button class="preset-order" type="button" data-open="mm-kawaya">📖 打开 かわ屋 日文串物翻译菜单</button>
+        <details class="exp"><summary>展开解说</summary><div class="exp-bd">
+          <p><b>とりかわ（鸡皮串）</b>是博多和牛肠锅、水炊き齐名的名物。かわ屋的做法是把鸡脖皮缠在竹签上，<b>反复刷酱、烤 4-6 天</b>——外脆里糯、酱汁透进每一层，一口一串根本停不下，人均能干 <b>50-100 串</b>不夸张。</p>
+          <p><b>点法</b>：两人先来 20 串招牌鸡皮，配一杯生啤或 highball；再按中文翻译选 しぎ焼き、鸡胗、鸡心或鸡尾，不必为了认菜把整张纸扫一遍。</p>
+          <p><b>预约必须</b>：かわ屋是排队王，务必网上(Hot Pepper)或让 canvas 前台电话订今泉店。订不上试警固店/博多かわ屋分店。吃完可以沿中洲散步看屋台亮灯；盛夏太热或不方便找厕所时，只看不坐也完全合理。</p>
+        </div></details>
+      </div>
+      <div class="r-item r-node">
+        <span class="r-pin hotel">🏨</span>
+        <div class="n-top"><span class="n-name hotel">回酒店</span></div>
+      </div>
+    </div>
+    <a class="gmap" href="https://www.google.com/maps/dir/中洲/DACOMECCA+博多/友泉亭公園/ザロイヤルパークキャンバス福岡中洲/かわ屋+今泉/中洲" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+      用 Google 地图看今天路线
+    </a>
+  </article>
+
+  <!-- ============ DAY 6 ============ -->
+  <article class="day-card" id="d6">
+    <div class="day-head">
+      <div class="day-num">DAY<span>06</span></div>
+      <div class="day-title"><div class="h">返程 · 完美收官</div><div class="s">7/18 六 · 🏨 → 中洲慢走 → 🚕T3 → ✈️机场购物</div></div>
+      <div class="day-wx"><div class="ic">🌤</div>31/24°<div class="stp">🚶 ~4,000</div></div>
+    </div>
+    <div class="day-tasks"><div class="day-tasks-title">TODAY · 今日先完成</div><ul>
+      <li><b>退房：</b>一大一小先寄酒店，14:45 前取回。</li>
+      <li><b>购物：</b>化妆品 D4 在 PARCO / ONE FUKUOKA BLDG 比价；机场留给零食、酒烟。</li>
+      <li><b>机场：</b>15:00 左右出发；行李多就打车直达 T3 /“福冈机场国际航站楼”。</li>
+    </ul></div>
+    <div class="day-adv"><details class="exp"><summary>🌡️ 今日穿什么 · 要不要防晒</summary><div class="exp-bd">
+      <div class="adv-grid"><span class="adv-chip">👕 轻装</span><span class="adv-chip">🧴 薄涂防晒</span><span class="adv-chip">🧳 收拾行李</span></div>
+      <p>返程日<b>转晴回暖</b>，轻装 + 薄涂防晒。上午不再硬塞慢咖啡和采购，<b>15:00 左右出发去机场</b>，把余量留给值机、安检和机场购物。<a class="wx-live" href="https://tenki.jp/forecast/9/43/8210/40130/" target="_blank" rel="noopener">🔗 查福冈实时天气 →</a></p>
+    </div></details></div>
+    <div class="route">
+      <div class="r-item r-node">
+        <span class="r-pin hotel">🏨</span>
+        <div class="n-top"><span class="n-time">10:00</span><span class="n-name hotel">canvas 中洲 出发</span></div>
+        <div class="n-jp">退房后优先把一大一小寄存酒店前台</div>
+        <div class="n-find">酒店官方可在退房当日继续寄存行李。14:45 前回来取，不用拖着箱子逛，也不用为了两件行李安排宅急便。</div>
+      </div>
+      <div class="r-item r-seg">
+        <div class="seg-box"><div class="seg-main">🚶 上午只在中洲河边 / 川端通轻松走走 → 回酒店取行李</div><div class="seg-sub">不再专门跑博多站喝咖啡或补化妆品，返程日少拖一次箱、少赶一段路。</div></div>
+      </div>
+      <div class="r-item r-node">
+        <span class="r-pin hotel">1</span>
+        <div class="n-top"><span class="n-time">14:45</span><span class="n-name hotel">回 canvas 取行李</span></div>
+        <div class="n-find">确认护照、登机牌和退税品都在随身包，再直接叫车；一大一小不用去地铁站练负重折返。</div>
+      </div>
+      <div class="r-item r-seg">
+        <div class="seg-box">
+          <div class="seg-main">🚕 <b>首选：直接打车到 T3 /「福岡空港 国際線ターミナル」</b> ｜ 15:00 左右从中洲出发</div>
+          <div class="seg-sub">不想再坐地铁和短驳车时，这就是最省心的返程解。只有想省车费才从 canvas 步行到「中洲川端 K09」，坐机场线到「福岡空港 K13」，再换免费接驳去国际线；这条需额外预留 20–30 分钟。<a class="n-nav" href="https://www.google.com/maps/dir/?api=1&amp;origin=ザロイヤルパークキャンバス福岡中洲&amp;destination=福岡空港駅&amp;travelmode=transit" target="_blank" rel="noopener">📍省钱路线</a></div>
+        </div>
+      </div>
+      <div class="r-item r-node">
+        <span class="r-pin air">✈</span>
+        <div class="n-top"><span class="n-time">15:40</span><span class="n-name">福冈机场 · 国际线</span></div>
+        <div class="n-jp">福岡空港 国際線ターミナル</div>
+        <div class="n-find"><span class="tested-badge">✓ 本人实测</span><br>机场购物区整体不小，过安检后主要买<b>零食、酒和烟</b>更合适；化妆品已在市区集合店比过价，不必把希望全押在免税店。Hello Kitty 店很小、可买东西不多，路过看看即可。</div>
+        <details class="exp"><summary>展开机场购物与手信</summary><div class="exp-bd">
+          <p>机场适合补博多点心、零食、酒烟，不用在市区最后半天拖着袋子赶路。Hello Kitty 店面积和选品都偏小，别为了它特意预留时间。</p>
+          <p>🍶 <b>本人实测伴手礼：司牡丹 金色包装纯米酒</b>。价格不贵、实际喝过味道不错；金色包装送父亲或长辈体面，包好后不显廉价。定位是<b>高性价比伴手礼</b>，不是高端收藏酒；看到合适渠道即可买，不必限定机场。</p>
+        </div></details>
+      </div>
+      <div class="r-item r-node">
+        <span class="r-pin air">✈</span>
+        <div class="n-top"><span class="n-time">18:00</span><span class="n-name">9C6538 起飞回上海</span></div>
+        <div class="n-find">19:00 落地浦东。九州の胃，圆满 🎌</div>
+      </div>
+    </div>
+    <a class="gmap" href="https://www.google.com/maps/dir/ザロイヤルパークキャンバス福岡中洲/福岡空港+国際線ターミナル" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+      用 Google 地图看今天路线
+    </a>
+  </article>
+
+  <!-- ============ MENU ============ -->
+  <section>
+    <div class="sec-title"><span class="n">RESERVED</span><h2>预约卡包</h2></div>
+    <div class="reserve-grid">
+      <div class="reserve-card"><div class="reserve-top"><span class="reserve-icon">🥩</span><div><div class="reserve-name">牛一彩 · 天文馆店</div><div class="reserve-meta">7/14 19:00 · 2名</div></div></div><div class="reserve-jp">19時に2名で予約した者です。<br>予約を確認していただけますか？</div><div class="reserve-actions"><button type="button" data-open="mm-gyuissai">查看必点</button><a href="https://www.google.com/maps/search/鹿児島市千日町12-12+牛一彩" target="_blank" rel="noopener">导航到店</a></div></div>
+      <div class="reserve-card"><div class="reserve-top"><span class="reserve-icon">🍲</span><div><div class="reserve-name">博多もつ鍋 おおやま</div><div class="reserve-meta">7/16 20:30 · 2名 · 席のみ</div></div></div><div class="reserve-jp">20時30分に2名で席のみ予約しています。<br>予約を確認していただけますか？</div><div class="reserve-actions"><button type="button" data-open="mm-ooyama">查看必点</button><a href="https://www.google.com/maps/search/博多もつ鍋おおやま+本店+呉服町" target="_blank" rel="noopener">导航到店</a></div></div>
+      <div class="reserve-card"><div class="reserve-top"><span class="reserve-icon">🍢</span><div><div class="reserve-name">かわ屋 · 今泉店</div><div class="reserve-meta">7/17 19:00 · 2名 · カウンター</div></div></div><div class="reserve-jp">19時に2名、カウンター席で予約しています。<br>予約を確認していただけますか？</div><div class="reserve-actions"><button type="button" data-open="mm-kawaya">查看必点</button><a href="https://www.google.com/maps/search/かわ屋+今泉+福岡" target="_blank" rel="noopener">导航到店</a></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title"><span class="n">MUST EAT</span><h2>两人必点推荐</h2></div>
+    <div class="menu-tip" style="padding:2px 6px 12px;">👆 每家先看一套<b style="color:var(--kaki)">两人闭眼点组合</b>，不纠结；想调整再往下选份数，最后生成日语点单页给店员看。</div>
+    <div class="menu-launch">
+      <button class="ml-btn" data-open="mm-gyuissai">🥩 牛一彩 · 鹿儿岛黑牛烤肉</button>
+      <button class="ml-btn" data-open="mm-ooyama">🍲 おおやま · 牛肠锅</button>
+      <button class="ml-btn" data-open="mm-kawaya">🍢 かわ屋 · 鸡皮串</button>
+      <button class="ml-btn" data-open="mm-tenmonkan">🐻‍❄️ 天文馆 · 白熊 / 黑豚炸猪排</button>
+    </div>
+    <div class="menu-tip" style="padding:11px 6px 4px;">🚶 <b style="color:var(--ink)">步数</b>：每天卡片右上角有当日预估（六天约 47,000 步/34km，D2 樱岛、D4 逛街是暴走双峰）。<br>📋 菜单为常见招牌 + 参考价（实际以店内为准），马肉已排除在 おおやま 菜单外。</div>
+  </section>
+
+  <!-- ===== 菜单弹窗（每家一张）===== -->
+  <div class="menu-modal" id="mm-gyuissai" hidden><div class="mm-box"><div class="mm-close"><button class="mm-x" aria-label="关闭">✕</button></div>
+    <div class="menu-card">
+      <div class="menu-head"><span class="menu-ic">🥩</span><div><div class="menu-name">牛一彩 · 鹿儿岛黑牛烤肉</div><div class="menu-sub">D2 · <span class="ok">✅ 已订 19:00</span> · A5黑毛和牛</div></div></div>
+      <div class="must-pick"><div class="mp-title">两人闭眼点</div><p><b>特上葱盐牛舌 ×1</b> · <b>稀有部位拼盘 ×1</b> · 上等五花 ×1 · 泡菜拼盘 ×1 · 冷面 ×1</p><p>先牛舌，再拼盘和肉，最后冷面。肉塔适合拍照但量大价高，不列入必点。</p><button class="preset-order" type="button" data-preset="gyuissai">一键选好这套</button></div>
+      <ul class="dish">
+        <li class="ord" data-jp="タン塩" data-cn="盐烤牛舌"><div class="d-info"><span class="d-jp">タン塩</span><span class="d-cn"><span class="star">⭐</span>盐烤牛舌 · 开场必点</span></div><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="上タン" data-cn="上等牛舌"><div class="d-info"><span class="d-jp">上タン</span><span class="d-cn">上等牛舌·更厚</span></div><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="上カルビ" data-cn="上等五花"><div class="d-info"><span class="d-jp">上カルビ</span><span class="d-cn"><span class="star">⭐</span>上等五花 · 招牌</span></div><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="特上カルビ" data-cn="特上五花"><div class="d-info"><span class="d-jp">特上カルビ</span><span class="d-cn">特上五花·雪花</span></div><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="ロース" data-cn="里脊"><div class="d-info"><span class="d-jp">ロース</span><span class="d-cn">里脊 · 瘦嫩</span></div><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="ハラミ" data-cn="横膈膜"><div class="d-info"><span class="d-jp">ハラミ</span><span class="d-cn">横膈膜·有嚼劲</span></div><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="希少部位盛り" data-cn="稀有部位拼盘"><div class="d-info"><span class="d-jp">希少部位盛り</span><span class="d-cn"><span class="star">⭐</span>稀有部位拼盘 · 最划算</span></div><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="特上ネギ塩タン" data-cn="特上葱盐牛舌"><div class="d-info"><span class="d-jp">特上ネギ塩タン</span><span class="d-cn"><span class="star">⭐</span>特上葱盐柠檬牛舌·招牌</span></div><span class="d-yen">¥3,927</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="希少サーロインの手巻き（6貫）" data-cn="稀有西冷手卷(6卷)"><div class="d-info"><span class="d-jp">希少サーロイン手巻き</span><span class="d-cn"><span class="star">⭐</span>稀有西冷手卷·6卷</span></div><span class="d-yen">¥3,408</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="A5和牛の肉タワー" data-cn="A5和牛肉塔"><div class="d-info"><span class="d-jp">A5和牛 肉タワー</span><span class="d-cn">A5和牛肉塔·壕气拍照</span></div><span class="d-yen">¥10,000</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="和牛ユッケ" data-cn="和牛生拌(生)"><div class="d-info"><span class="d-jp">和牛ユッケ</span><span class="d-cn">和牛生拌 · 生食可选</span></div><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="サンチュ" data-cn="生菜包"><div class="d-info"><span class="d-jp">サンチュ</span><span class="d-cn">生菜·包肉解腻</span></div><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="キムチ盛り" data-cn="泡菜拼盘"><div class="d-info"><span class="d-jp">キムチ盛り</span><span class="d-cn">韩式泡菜拼盘</span></div><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="ビビンバ" data-cn="石锅拌饭(收尾)"><div class="d-info"><span class="d-jp">〆 ビビンバ</span><span class="d-cn">石锅拌饭收尾</span></div><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="冷麺" data-cn="冷面(收尾)"><div class="d-info"><span class="d-jp">〆 冷麺</span><span class="d-cn">韩式冷面收尾</span></div><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+      </ul>
+      <div class="menu-tip">🎫 <b>套餐(含2h畅饮)</b>：特選 ¥5,500(11品) / 彩 ¥6,600(12品) / 赤身特盛 ¥6,600(11品)。<br>💡 单点顺序：<b>舌 → 五花/里脊 → 稀有拼盘</b>，和牛别烤过、变色带焦边就翻。不吃生食可跳过 ユッケ。部分单品价店内为准。</div>
+      <button class="order-show" data-shop="牛一彩 · 黑牛烤肉">📋 生成点单给店员看 <span class="os-n">0</span></button>
+    </div>
+  </div></div>
+
+  <div class="menu-modal" id="mm-ooyama" hidden><div class="mm-box"><div class="mm-close"><button class="mm-x" aria-label="关闭">✕</button></div>
+    <div class="menu-card">
+      <div class="menu-head"><span class="menu-ic">🍲</span><div><div class="menu-name">おおやま · 牛肠锅（席のみ现点）</div><div class="menu-sub">D4 · <span class="ok">✅ 已订 20:30</span> · 到店现点</div></div></div>
+      <div class="must-pick"><div class="mp-title">两人闭眼点</div><p><b>味噌牛肠锅 ×2人份</b> · <b>嫩牛杂 ×1</b> · 明太薯泥沙拉 ×1 · <b>杂烩面 ×1</b></p><p>味噌是招牌浓口，面留到最后下锅吸汤。明确跳过馬刺し、馬ユッケ。</p><button class="preset-order" type="button" data-preset="ooyama">一键选好这套</button></div>
+      <ul class="dish">
+        <li class="ord" data-jp="もつ鍋 みそ味" data-cn="牛肠锅·味噌"><div class="d-info"><span class="d-jp">もつ鍋 みそ味</span><span class="d-cn"><span class="star">⭐</span>牛肠锅·味噌最浓</span></div><span class="d-yen">¥2,178/人</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="もつ鍋 しょうゆ味" data-cn="牛肠锅·酱油"><div class="d-info"><span class="d-jp">もつ鍋 しょうゆ味</span><span class="d-cn">牛肠锅·酱油清爽</span></div><span class="d-yen">¥2,178/人</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="もつ鍋 水炊き風" data-cn="牛肠锅·水炊风"><div class="d-info"><span class="d-jp">もつ鍋 水炊き風</span><span class="d-cn">牛肠锅·清汤风</span></div><span class="d-yen">¥2,178/人</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="厚切り牛タンのから揚げ" data-cn="炸厚切牛舌"><div class="d-info"><span class="d-jp">厚切り牛タンのから揚げ</span><span class="d-cn">炸厚切牛舌·超香</span></div><span class="d-yen">¥968</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="柔らか牛すもつ" data-cn="嫩牛杂"><div class="d-info"><span class="d-jp">柔らか牛すもつ</span><span class="d-cn">嫩牛杂小菜</span></div><span class="d-yen">¥968</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="牛すじ煮込み" data-cn="牛筋炖"><div class="d-info"><span class="d-jp">牛すじ煮込み</span><span class="d-cn">牛筋炖</span></div><span class="d-yen">¥825</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="おおやま謹製博多明太子" data-cn="明太子"><div class="d-info"><span class="d-jp">おおやま明太子</span><span class="d-cn">自制博多明太子</span></div><span class="d-yen">¥858</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="特製明太ソースのポテトサラダ" data-cn="明太薯泥沙拉"><div class="d-info"><span class="d-jp">明太ポテサラ</span><span class="d-cn">明太薯泥沙拉</span></div><span class="d-yen">¥660</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="韓国風サラダ" data-cn="韩式沙拉"><div class="d-info"><span class="d-jp">韓国風サラダ</span><span class="d-cn">韩式沙拉·解腻</span></div><span class="d-yen">¥638</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="白菜キムチ" data-cn="白菜泡菜"><div class="d-info"><span class="d-jp">白菜キムチ</span><span class="d-cn">白菜泡菜</span></div><span class="d-yen">¥528</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="辛子高菜" data-cn="辣高菜"><div class="d-info"><span class="d-jp">辛子高菜</span><span class="d-cn">辣芥菜·下饭</span></div><span class="d-yen">¥429</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="〆 ちゃんぽんめん" data-cn="杂烩面(收尾)"><div class="d-info"><span class="d-jp">〆 ちゃんぽんめん</span><span class="d-cn"><span class="star">⭐</span>杂烩面下锅吸汤·必点</span></div><span class="d-yen">¥319</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="〆 雑炊セット" data-cn="杂炊粥(收尾)"><div class="d-info"><span class="d-jp">〆 雑炊セット</span><span class="d-cn">鸡蛋杂炊粥收尾</span></div><span class="d-yen">¥539</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+      </ul>
+      <div class="menu-tip">⚠️ <b>避开 馬刺し / 馬ユッケ（马肉）</b>！汤底味噌 > 酱油；两人点一锅 + 2-3 小菜 + 收尾面刚好。价格含税，实际以店内为准。</div>
+      <button class="order-show" data-shop="おおやま · 牛肠锅">📋 生成点单给店员看 <span class="os-n">0</span></button>
+    </div>
+  </div></div>
+
+  <div class="menu-modal" id="mm-kawaya" hidden><div class="mm-box"><div class="mm-close"><button class="mm-x" aria-label="关闭">✕</button></div>
+    <div class="menu-card">
+      <div class="menu-head"><span class="menu-ic">🍢</span><div><div class="menu-name">かわ屋 · 鸡皮串</div><div class="menu-sub">D5 · <span class="ok">✅ 已订 19:00 吧台</span></div></div></div>
+      <div class="must-pick"><div class="mp-title">先看懂，再下单</div><p><b>とり皮＝招牌鸡皮</b> · <b>砂ズリ＝鸡胗</b> · <b>ハツ＝鸡心</b> · <b>ぼんじり＝鸡尾</b> · <b>キモ＝鸡肝</b></p><p>两人建议先点：鸡皮 20 串 + しぎ焼き 1 份 + 鸡胗 2 串 + 鸡尾 2 串 + 脆青椒 1 份 + 鸡肉釜饭 1 份。吃得出差别，也不用把未知内脏全召唤出来。</p><button class="preset-order" type="button" data-preset="kawaya">一键生成这套日文点单</button></div>
+      <ul class="dish">
+        <li class="ord" data-jp="とり皮" data-cn="招牌鸡皮串"><div class="d-info"><span class="d-jp">とり皮</span><span class="d-cn"><span class="star">⭐</span>鸡颈皮·外香脆、内软糯</span></div><span class="d-yen">¥154</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="とり身" data-cn="鸡腿肉串"><div class="d-info"><span class="d-jp">とり身</span><span class="d-cn">鸡腿肉·嫩、油脂适中</span></div><span class="d-yen">¥154</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="バラ" data-cn="猪五花肉串"><div class="d-info"><span class="d-jp">バラ</span><span class="d-cn">猪五花·油香明显</span></div><span class="d-yen">¥154</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="砂ズリ" data-cn="鸡胗"><div class="d-info"><span class="d-jp">砂ズリ</span><span class="d-cn">鸡胗·脆口</span></div><span class="d-yen">¥154</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="ハツ" data-cn="鸡心"><div class="d-info"><span class="d-jp">ハツ</span><span class="d-cn">鸡心·紧实、有弹性</span></div><span class="d-yen">¥154</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="キモ" data-cn="鸡肝"><div class="d-info"><span class="d-jp">キモ</span><span class="d-cn">鸡肝·软嫩、内脏味较浓</span></div><span class="d-yen">¥154</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="フクロ" data-cn="子宫串"><div class="d-info"><span class="d-jp">フクロ</span><span class="d-cn">子宫部位·爽脆弹牙</span></div><span class="d-yen">¥154</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="すじ" data-cn="跟腱串"><div class="d-info"><span class="d-jp">すじ</span><span class="d-cn">跟腱·筋道耐嚼</span></div><span class="d-yen">¥154</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="もつ" data-cn="内脏串"><div class="d-info"><span class="d-jp">もつ</span><span class="d-cn">内脏串·偏脆、有嚼劲</span></div><span class="d-yen">¥154</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="ナンコツ" data-cn="软脆骨"><div class="d-info"><span class="d-jp">ナンコツ</span><span class="d-cn">软脆骨·清脆好咬</span></div><span class="d-yen">¥154</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="ノドナン" data-cn="硬脆骨"><div class="d-info"><span class="d-jp">ノドナン</span><span class="d-cn">喉脆骨·比ナンコツ更硬</span></div><span class="d-yen">¥154</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="ダルム" data-cn="白肠串"><div class="d-info"><span class="d-jp">ダルム</span><span class="d-cn">白肠/猪肠·脂香、5串起点</span></div><span class="d-yen">¥154</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="ぼんじり" data-cn="鸡尾"><div class="d-info"><span class="d-jp">ぼんじり</span><span class="d-cn">鸡尾根部·油润多汁</span></div><span class="d-yen">¥154</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="ささみのしぎ焼き（2本）" data-cn="山葵酱油鸡柳"><div class="d-info"><span class="d-jp">ささみのしぎ焼き（2本）</span><span class="d-cn"><span class="star">⭐</span>鸡柳·嫩，配山葵酱油</span></div><span class="d-yen">¥418</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="パリパリピーマン" data-cn="脆青椒"><div class="d-info"><span class="d-jp">パリパリピーマン</span><span class="d-cn">脆青椒·解腻</span></div><span class="d-yen">¥250</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="冷トマト" data-cn="冰镇番茄"><div class="d-info"><span class="d-jp">冷トマト</span><span class="d-cn">冰镇番茄</span></div><span class="d-yen">¥242</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="もものタタキ" data-cn="鸡腿tataki"><div class="d-info"><span class="d-jp">もものタタキ</span><span class="d-cn">鸡腿轻炙·前菜</span></div><span class="d-yen">¥550</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="〆 とり釜飯" data-cn="鸡肉釜饭(收尾)"><div class="d-info"><span class="d-jp">〆 とり釜飯</span><span class="d-cn"><span class="star">⭐</span>鸡肉釜饭·收尾</span></div><span class="d-yen">¥550</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="〆 醤油ラーメン" data-cn="酱油拉面(收尾)"><div class="d-info"><span class="d-jp">〆 醤油ラーメン</span><span class="d-cn">酱油拉面·收尾</span></div><span class="d-yen">¥550</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+      </ul>
+      <div class="menu-tip">💡 今泉店页面将 <b>ダルム</b>标为 5 串起点；其他串可先少量试口感。菜单与价格依据 2026-02-11 更新信息整理，临时售罄或改价以店内为准。<a href="https://www.hotpepper.jp/strJ004402826/food/" target="_blank" rel="noopener">查看日文原菜单 →</a></div>
+      <button class="order-show" data-shop="かわ屋 · 鸡皮串">📋 生成点单给店员看 <span class="os-n">0</span></button>
+    </div>
+  </div></div>
+
+  <div class="menu-modal" id="mm-tenmonkan" hidden><div class="mm-box"><div class="mm-close"><button class="mm-x" aria-label="关闭">✕</button></div>
+    <div class="menu-card">
+      <div class="menu-head"><span class="menu-ic">🐻‍❄️</span><div><div class="menu-name">天文馆觅食 · 白熊 + 黑豚</div><div class="menu-sub">D1-D2 · 排队即可·免预约</div></div></div>
+      <ul class="dish">
+        <li class="ord" data-jp="黒豚とんかつ" data-cn="黑豚炸猪排"><div class="d-info"><span class="d-jp">黒豚とんかつ</span><span class="d-cn"><span class="star">⭐</span>黑豚炸猪排·落地首餐</span></div><span class="d-yen">~¥1,600</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="ロースかつ定食" data-cn="里脊炸猪排套餐"><div class="d-info"><span class="d-jp">ロースかつ定食</span><span class="d-cn">里脊炸猪排定食</span></div><span class="d-yen">~¥1,800</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="黒豚しゃぶしゃぶ" data-cn="黑豚涮锅"><div class="d-info"><span class="d-jp">黒豚しゃぶしゃぶ</span><span class="d-cn">黑豚涮锅·蘸生蛋液</span></div><span class="d-yen">~¥3,000/人</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="白熊（ベビー）" data-cn="白熊刨冰(小)"><div class="d-info"><span class="d-jp">白熊（ベビー）</span><span class="d-cn"><span class="star">⭐</span>白熊刨冰·两人一份够</span></div><span class="d-yen">~¥600</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="鹿児島ラーメン" data-cn="鹿儿岛拉面"><div class="d-info"><span class="d-jp">鹿児島ラーメン</span><span class="d-cn">豚骨拉面·配焦葱</span></div><span class="d-yen">~¥800</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="さつま揚げ" data-cn="萨摩炸鱼饼"><div class="d-info"><span class="d-jp">さつま揚げ</span><span class="d-cn">萨摩炸鱼饼·现炸</span></div><span class="d-yen">~¥450</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+        <li class="ord" data-jp="芋焼酎（お湯割り）" data-cn="芋烧酎(兑热水)"><div class="d-info"><span class="d-jp">芋焼酎</span><span class="d-cn">芋烧酎·兑水/热水</span></div><span class="d-yen">~¥500</span><span class="stepper"><button class="st-m" aria-label="减">−</button><span class="st-q">0</span><button class="st-p" aria-label="加">＋</button></span></li>
+      </ul>
+      <div class="menu-tip">💡 落地日走进去就吃（川久/丸一等黑豚炸猪排店免预约）；白熊在 むじゃき 本店，翻台快。</div>
+      <button class="order-show" data-shop="天文馆 · 白熊/黑豚">📋 生成点单给店员看 <span class="os-n">0</span></button>
+    </div>
+  </div></div>
+
+  <!-- 点单浮层 -->
+  <div class="ord-ovl" id="ordOvl" hidden>
+    <div class="ord-box">
+      <div class="ord-top"><span class="ord-shop" id="ordShop"></span><button class="ord-x" id="ordX" aria-label="关闭">✕</button></div>
+      <div class="ord-intro">すみません、これを<br>注文お願いします 🙏<span>不好意思，我想点这些 ↓</span></div>
+      <ul class="ord-list" id="ordList"></ul>
+      <div class="ord-total" id="ordTotal"></div>
+      <div class="ord-foot">👆 把这页给店员看<small>スタッフの方へ：上記をお願いします</small></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-title"><span class="n">JAPANESE</span><h2>离线应急日语</h2></div>
+    <details class="pitfall-card">
+      <summary>🗣️ 打开常用日语卡片</summary>
+      <div class="menu-tip" style="padding:8px 0 11px;">点一下全屏放大，直接把手机给对方看。无需联网，也不用现场表演日语摇滚。</div>
+      <div class="phrase-grid">
+      <button class="phrase" data-jp="生ビールを一杯お願いします。" data-reading="Nama biiru o ippai onegai shimasu" data-cn="请给我来一杯生啤。"><b>来一杯生啤</b><span>生ビールを一杯</span></button>
+      <button class="phrase" data-jp="とりあえず、生ビールを二杯お願いします。" data-reading="Toriaezu, nama biiru o nihai onegai shimasu" data-cn="先来两杯生啤。很地道的开场说法。"><b>先来两杯生啤</b><span>とりあえず、生二杯</span></button>
+      <button class="phrase" data-jp="これを一つお願いします。" data-reading="Kore o hitotsu onegai shimasu" data-cn="这个请给我来一份。"><b>这个来一份</b><span>これを一つ</span></button>
+      <button class="phrase" data-jp="おすすめは何ですか？" data-reading="Osusume wa nan desu ka" data-cn="有什么推荐？"><b>有什么推荐</b><span>おすすめは何ですか</span></button>
+      <button class="phrase" data-jp="お会計をお願いします。" data-reading="Okaikei o onegai shimasu" data-cn="麻烦结账。"><b>麻烦结账</b><span>お会計お願いします</span></button>
+      <button class="phrase" data-jp="予約しています。確認をお願いします。" data-reading="Yoyaku shite imasu. Kakunin o onegai shimasu" data-cn="我有预约，请帮我确认。"><b>我有预约</b><span>予約しています</span></button>
+      <button class="phrase" data-jp="馬肉は食べません。入れないでください。" data-reading="Baniku wa tabemasen. Irenaide kudasai" data-cn="我们不吃马肉，请不要加入。"><b>不要马肉</b><span>馬肉は食べません</span></button>
+      <button class="phrase" data-jp="クレジットカードは使えますか？" data-reading="Kurejitto kaado wa tsukaemasu ka" data-cn="可以使用信用卡吗？"><b>可以刷卡吗</b><span>カードは使えますか</span></button>
+      <button class="phrase" data-jp="この場所までタクシーをお願いします。" data-reading="Kono basho made takushii o onegai shimasu" data-cn="请帮我叫车去这个地方。"><b>请帮我叫出租车</b><span>タクシーをお願いします</span></button>
+      <button class="phrase" data-jp="荷物を預かっていただけますか？" data-reading="Nimotsu o azukatte itadakemasu ka" data-cn="可以帮我寄存行李吗？"><b>寄存行李</b><span>荷物を預かれますか</span></button>
+      <button class="phrase" data-jp="道に迷いました。この場所へ行きたいです。" data-reading="Michi ni mayoimashita. Kono basho e ikitai desu" data-cn="我迷路了，想去这个地方。"><b>我迷路了</b><span>道に迷いました</span></button>
+      <button class="phrase" data-jp="体調が悪いです。病院を教えてください。" data-reading="Taichou ga warui desu. Byouin o oshiete kudasai" data-cn="我身体不舒服，请告诉我医院在哪里。"><b>身体不舒服</b><span>体調が悪いです</span></button>
+      <button class="phrase" data-jp="中国語か英語で対応できますか？" data-reading="Chuugokugo ka eigo de taiou dekimasu ka" data-cn="可以用中文或英语沟通吗？"><b>需要中文或英语</b><span>中国語か英語で</span></button>
+      </div>
+    </details>
+  </section>
+
+  <div class="phrase-ovl" id="phraseOvl" hidden><div class="phrase-sheet"><div class="phrase-jp" id="phraseJp"></div><div class="phrase-reading" id="phraseReading"></div><div class="phrase-cn" id="phraseCn"></div><div class="phrase-actions"><button class="phrase-speak" id="phraseSpeak" type="button">▶ 播放发音</button><button class="phrase-close" id="phraseClose" type="button">关闭</button></div></div></div>
+
+  <!-- ============ TIPS ============ -->
+  <section>
+    <div class="sec-title"><span class="n">TIPS</span><h2>出行注意点</h2></div>
+    <details class="pitfall-card">
+      <summary>📌 查看预约、防暑与通用提醒</summary>
+      <div class="card" style="margin-top:8px; box-shadow:none;">
+      <div class="row"><div class="ic">🍱</div><div class="bd"><div class="t">午饭怎么办（都不用预约，随走随吃）</div><div class="d"><b>D1</b>·博多站先买駅弁，新干线上吃最省时间；<b>D2</b>·渡轮全配乌冬 + 樱岛/水族馆附近轻食；<b>D3</b>·指宿吃「温たまらん丼/流水素面」；<b>D4</b>·天神重点吃 Wakaba 炸猪排；<b>D5</b>·Dacomecca 早餐 + 友泉亭抹茶点心，下午回酒店休息；<b>D6</b>·中洲 / 川端通提前吃午饭，来不及再到机场补轻食。</div></div></div>
+      <div class="row"><div class="ic">📌</div><div class="bd"><div class="t">预约小结</div><div class="d">✅ 已订：<b>牛一彩烤肉(D2 19:00) · 牛肠锅おおやま(D4 20:30) · かわ屋鸡皮串(D5 19:00)</b>，均 2 位。仅剩：<b>玉手箱号指定席(D3选指宿时·当地车站买)</b>。黑豚炸猪排、白熊、拉面、百道日落 → <b>免预约随到随走</b>；屋台本次只路过。</div></div></div>
+      <div class="row"><div class="ic">💴</div><div class="bd"><div class="t">实体卡 + 现金才是主力</div><div class="d">福冈地铁、西铁巴士、鹿儿岛市电和樱岛渡轮都可用 Suica；部分民营线路要另看现场标识。市电、渡轮、观光巴士坐得多用 <b>CUTE</b>；小店优先实体 Visa，并备少量现金，Apple Pay 只作补充。</div></div></div>
+      <div class="row"><div class="ic">🚌</div><div class="bd"><div class="t">福冈巴士：刷 Suica 很方便，坐多先算通票</div><div class="d">市区基本可刷 Suica，但常见单次约 ¥200；公交坐得多的日子分别核算，可比较数字 6 小时 / 24 小时券或纸质 1 日券。上车先看<b>线路号和终点</b>，从中门上车先刷 Suica；车内坐哪里都行，到站前按铃，停稳后从前门下车时再刷一次。Google 时间只作参考，实际会受每站上下客速度影响。</div></div></div>
+      <div class="row"><div class="ic">🌋</div><div class="bd"><div class="t">樱岛火山灰</div><div class="d">看风向，飘灰时戴口罩、备湿巾，别穿浅色、别晾衣服在外。</div></div></div>
+      <div class="row"><div class="ic">🥵</div><div class="bd"><div class="t">高温 + 湿 = 易中暑</div><div class="d">32° 湿热暴晒，多补水补盐，便利店买 <span class="lat">Pocari</span>；带便携小风扇、防晒。</div></div></div>
+      <div class="row"><div class="ic">🏮</div><div class="bd"><div class="t">屋台不必硬吃</div><div class="d">19 点左右从运河城往中洲走会看到屋台出摊；盛夏闷热、附近厕所不方便，本次只路过。想舒服吃饭，优先运河城或中洲、天神的室内店。</div></div></div>
+      <div class="row"><div class="ic">🚄</div><div class="bd"><div class="t">新干线指定席早点买</div><div class="d">往返鹿儿岛约 ¥21,000。若还想多跑，可算 <b>JR 九州全九州 3 日券（约 ¥20,000）</b>是否划算。</div></div></div>
+      <div class="row"><div class="ic">📱</div><div class="bd"><div class="t">Google Maps 是辅助，不是圣旨</div><div class="d">备 eSIM / 随身 WiFi；地图负责定位，现场站牌、系统编号、终点方向和纸质时刻表负责防坐反。观光巴士到站先拍时刻表，再决定逛多久。</div></div></div>
+      </div>
+    </details>
+  </section>
+
+  <footer>
+    <div class="lat">KYUSHU · KAGOSHIMA × FUKUOKA · 2026.07</div>
+    行程 by D 🐧 · 2026 年 7 月本人实测更新 · 天气/航班/班次出发前再核对<br>
+    航班：春秋 9C6609（浦东→福冈 09:55）· 9C6538（福冈→浦东 18:00）
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var storagePrefix='kyushu-order-v2:';
+  var ovl=document.getElementById('ordOvl');
+  var list=document.getElementById('ordList');
+  var shopEl=document.getElementById('ordShop');
+  var totalEl=document.getElementById('ordTotal');
+  function fmt(n){ return '¥'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
+  function priceOf(li){ var y=li.querySelector('.d-yen'); if(!y) return null; var d=y.textContent.replace(/[^\d]/g,''); return d?parseInt(d,10):null; }
+  document.querySelectorAll('.menu-card').forEach(function(card,cardIndex){
+    var btn=card.querySelector('.order-show');
+    var items=card.querySelectorAll('.dish li.ord');
+    function refresh(){
+      var n=0;
+      items.forEach(function(li){ n+=(+li.dataset.q||0); });
+      if(btn){ btn.querySelector('.os-n').textContent=n; btn.disabled=(n===0); }
+    }
+    items.forEach(function(li,itemIndex){
+      var storageKey=storagePrefix+cardIndex+':'+itemIndex;
+      li.dataset.q=localStorage.getItem(storageKey)||'0';
+      var q=li.querySelector('.st-q');
+      function setQuantity(value){
+        value=Math.max(0,value|0); li.dataset.q=String(value); q.textContent=String(value);
+        localStorage.setItem(storageKey,String(value)); li.classList.toggle('sel',value>0); refresh();
+      }
+      li._setQuantity=setQuantity;
+      q.textContent=li.dataset.q; if(+li.dataset.q>0) li.classList.add('sel');
+      li.querySelector('.st-p').addEventListener('click',function(){
+        setQuantity((+li.dataset.q||0)+1);
+      });
+      li.querySelector('.st-m').addEventListener('click',function(){
+        setQuantity((+li.dataset.q||0)-1);
+      });
+    });
+    if(btn) btn.addEventListener('click',function(){
+      if(btn.disabled) return;
+      list.innerHTML='';
+      var grand=0, approx=false, unpriced=false;
+      items.forEach(function(li){
+        var v=(+li.dataset.q||0);
+        if(v>0){
+          var p=priceOf(li), sub='';
+          if(p!=null){ grand+=p*v; sub='<small>'+fmt(p*v)+'</small>'; if((li.querySelector('.d-yen').textContent||'').indexOf('~')>=0) approx=true; }
+          else { unpriced=true; }
+          var el=document.createElement('li');
+          el.innerHTML='<div><div class="oj">'+li.dataset.jp+'</div><div class="oc">'+li.dataset.cn+'</div></div><div class="oq">×'+v+sub+'</div>';
+          list.appendChild(el);
+        }
+      });
+      var note=[]; if(approx) note.push('含~估价'); if(unpriced) note.push('另有未计价项');
+      if(grand>0){ totalEl.innerHTML='<span class="lbl">合计（约）</span><span><span class="amt">'+fmt(grand)+'</span>'+(note.length?'<span class="note">'+note.join(' · ')+'</span>':'')+'</span>'; }
+      else { totalEl.innerHTML='<span class="lbl">合计</span><span class="amt" style="font-size:14px;color:var(--ink-faint)">价格店内为准</span>'; }
+      shopEl.textContent=btn.dataset.shop;
+      ovl.hidden=false;
+      ovl.scrollTop=0;
+    });
+    refresh();
+  });
+  document.getElementById('ordX').addEventListener('click',function(){ ovl.hidden=true; });
+  ovl.addEventListener('click',function(e){ if(e.target===ovl) ovl.hidden=true; });
+
+  // menu modals: open by any [data-open], close by backdrop / ✕
+  document.querySelectorAll('[data-open]').forEach(function(t){
+    t.addEventListener('click',function(){
+      var m=document.getElementById(t.dataset.open);
+      if(m){ m.hidden=false; var b=m.querySelector('.mm-box'); if(b) b.scrollTop=0; }
+    });
+  });
+  document.querySelectorAll('.menu-modal').forEach(function(m){
+    m.addEventListener('click',function(e){ if(e.target===m) m.hidden=true; });
+    var x=m.querySelector('.mm-x'); if(x) x.addEventListener('click',function(){ m.hidden=true; });
+  });
+
+  var presets={
+    gyuissai:{modal:'mm-gyuissai',items:{'特上ネギ塩タン':1,'希少部位盛り':1,'上カルビ':1,'キムチ盛り':1,'冷麺':1}},
+    ooyama:{modal:'mm-ooyama',items:{'もつ鍋 みそ味':2,'柔らか牛すもつ':1,'特製明太ソースのポテトサラダ':1,'〆 ちゃんぽんめん':1}},
+    kawaya:{modal:'mm-kawaya',items:{'とり皮':20,'ささみのしぎ焼き（2本）':1,'砂ズリ':2,'ぼんじり':2,'パリパリピーマン':1,'〆 とり釜飯':1}}
+  };
+  document.querySelectorAll('[data-preset]').forEach(function(button){
+    button.addEventListener('click',function(){
+      var preset=presets[button.dataset.preset],modal=document.getElementById(preset.modal);
+      modal.querySelectorAll('li.ord').forEach(function(li){ li._setQuantity(preset.items[li.dataset.jp]||0); });
+      modal.querySelector('.order-show').click();
+    });
+  });
+
+  var tripDays=[
+    {date:'2026-07-13',id:'d1',title:'D1 落地，直奔鹿儿岛',alert:'🚌 国际线出门向右找免费接驳；JR Pass 认准外国游客专柜先取号。'},
+    {date:'2026-07-14',id:'d2',title:'D2 樱岛暴走日',alert:'🎫 带上 CUTE 纸质一日券；行李留酒店，只背水、伞、防晒和充电宝。'},
+    {date:'2026-07-15',id:'d3',title:'D3 指宿、转场与运河城',alert:'🏙 17:30 到运河城至少逛 1.5 小时；19:15 左右路过中洲屋台，本次不坐。'},
+    {date:'2026-07-16',id:'d4',title:'D4 大名、药院、大濠与海边',alert:'🚕 大名、今泉、药院连着逛；百道直接打车，出发前看云量。'},
+    {date:'2026-07-17',id:'d5',title:'D5 面包、庭园与鸡皮串',alert:'🍢 19:00 かわ屋已订；点菜前先打开中文串物翻译菜单。'},
+    {date:'2026-07-18',id:'d6',title:'D6 轻松返程与机场购物',alert:'🚕 14:45取行李，15:00左右打车直达T3；机场主买零食、酒烟，化妆品提前在市区比价。'}
+  ];
+  var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+  function part(type){ return parts.find(function(p){return p.type===type;}).value; }
+  var japanDate=part('year')+'-'+part('month')+'-'+part('day'),japanMinutes=(+part('hour'))*60+(+part('minute'));
+  var today=tripDays.find(function(day){return day.date===japanDate;}),target=today||tripDays[0];
+  var todayTitle=document.getElementById('todayTitle'),todaySub=document.getElementById('todaySub'),todayAlert=document.getElementById('todayAlert');
+  if(japanDate<'2026-07-13'){
+    todayTitle.textContent='明天出发 · D1 已待命'; todaySub.textContent='先确认护照、流量卡和预约凭证'; todayAlert.textContent=tripDays[0].alert;
+  }else if(japanDate>'2026-07-18'){
+    target=tripDays[5]; todayTitle.textContent='九州六日已圆满收官'; todaySub.textContent='行程与点单记录仍可离线查看'; todayAlert.textContent='🎌 行李和两位旅客均已安全回家。';
+  }else{
+    todayTitle.textContent=today.title; todayAlert.textContent=today.alert;
+    var next;
+    document.querySelectorAll('#'+today.id+' .r-node').forEach(function(node){
+      if(next) return; var time=node.querySelector('.n-time'); if(!time) return;
+      var match=time.textContent.match(/(\d{1,2}):(\d{2})/); if(match&&(+match[1]*60+(+match[2]))>=japanMinutes) next=node.querySelector('.n-name');
+    });
+    todaySub.textContent=next?'下一站：'+next.textContent.trim():'今天的安排已全部走完，回酒店躺平';
+  }
+  document.getElementById('todayGo').addEventListener('click',function(){ document.getElementById(target.id).scrollIntoView({behavior:'smooth'}); });
+
+  var phraseOvl=document.getElementById('phraseOvl');
+  document.querySelectorAll('.phrase').forEach(function(button){
+    button.addEventListener('click',function(){
+      document.getElementById('phraseJp').textContent=button.dataset.jp;
+      document.getElementById('phraseReading').textContent=button.dataset.reading;
+      document.getElementById('phraseCn').textContent=button.dataset.cn;
+      phraseOvl.hidden=false;
+    });
+  });
+  document.getElementById('phraseSpeak').addEventListener('click',function(){
+    if(!('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    var utterance=new SpeechSynthesisUtterance(document.getElementById('phraseJp').textContent);
+    utterance.lang='ja-JP'; utterance.rate=.82; speechSynthesis.speak(utterance);
+  });
+  document.getElementById('phraseClose').addEventListener('click',function(){ phraseOvl.hidden=true; });
+  phraseOvl.addEventListener('click',function(event){ if(event.target===phraseOvl) phraseOvl.hidden=true; });
+
+  var root=document.documentElement;
+  var savedTheme=localStorage.getItem('kyushu-theme');
+  if(savedTheme) root.dataset.theme=savedTheme;
+  document.getElementById('themeToggle').addEventListener('click',function(){
+    var dark=root.dataset.theme==='dark'||(!root.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
+    root.dataset.theme=dark?'light':'dark';
+    localStorage.setItem('kyushu-theme',root.dataset.theme);
+  });
+  var statusEl=document.getElementById('appStatus');
+  function updateNetwork(){ statusEl.textContent=navigator.onLine?'● 在线 · 行程可离线':'● 离线 · 行程照常可看'; }
+  addEventListener('online',updateNetwork); addEventListener('offline',updateNetwork); updateNetwork();
+  var installPrompt,installButton=document.getElementById('installApp');
+  addEventListener('beforeinstallprompt',function(event){ event.preventDefault(); installPrompt=event; installButton.hidden=false; });
+  installButton.addEventListener('click',function(){
+    if(!installPrompt) return;
+    installPrompt.prompt(); installPrompt.userChoice.finally(function(){ installPrompt=null; installButton.hidden=true; });
+  });
+  if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){ navigator.serviceWorker.register('./sw.js'); }
+})();
+</script>
+</body>
+</html>

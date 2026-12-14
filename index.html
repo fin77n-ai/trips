@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trips · 离线旅行攻略合集</title>
+<meta name="description" content="个人零依赖离线旅行攻略与彩色 KML 动线库">
+<meta name="theme-color" content="#F5F3EC">
+<style>
+  :root{
+    --bg:#F5F3EC;
+    --surface:#FFFDF8;
+    --ink:#1F262B;
+    --ink-soft:#57646C;
+    --line:#E3DDD0;
+    --indigo:#285A86;
+    --kaki:#C0532E;
+    --pine:#3C7757;
+    --shadow:0 6px 24px rgba(31,38,43,.06);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#13171A;
+      --surface:#1C2227;
+      --ink:#EDEBE4;
+      --ink-soft:#9BA7AF;
+      --line:#2C353C;
+      --indigo:#6AA5D8;
+      --kaki:#E27A54;
+      --pine:#6BB38A;
+      --shadow:0 8px 28px rgba(0,0,0,.32);
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    padding:28px 16px 56px;
+  }
+  .wrap{max-width:680px;margin:0 auto}
+  header{padding:8px 4px 24px;border-bottom:1px solid var(--line);margin-bottom:24px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--indigo);margin-bottom:6px}
+  h1{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+  .lead{margin-top:8px;font-size:14px;color:var(--ink-soft)}
+  .grid{display:grid;gap:16px}
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:20px;
+    box-shadow:var(--shadow);
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .date{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;
+    background:rgba(40,90,134,.1);color:var(--indigo);
+  }
+  .card.winter .date{background:rgba(192,83,46,.12);color:var(--kaki)}
+  .badge{font-size:12px;color:var(--ink-soft);font-weight:600}
+  h2{font-size:20px;font-weight:800;line-height:1.3}
+  .sub{font-size:14px;color:var(--ink-soft)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{
+    font-size:12px;padding:3px 9px;border-radius:8px;
+    border:1px solid var(--line);color:var(--ink-soft);
+  }
+  .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    padding:10px 16px;border-radius:12px;font-size:14px;font-weight:700;
+    text-decoration:none;transition:transform .12s ease,opacity .12s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--indigo);color:#fff}
+  .card.winter .btn-primary{background:var(--kaki)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .soon{
+    border-style:dashed;opacity:.72;box-shadow:none;
+    padding:16px 20px;flex-direction:row;align-items:center;justify-content:space-between;
+  }
+  footer{margin-top:32px;text-align:center;font-size:12px;color:var(--ink-soft)}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="eyebrow">Personal Travel Guides · Offline-First PWA</div>
+      <h1>Trips · 旅行攻略库</h1>
+      <p class="lead">零依赖单文件离线手册 × Google My Maps 彩色动线包，手机端打开即可离线翻阅。</p>
+    </header>
+
+    <section class="grid" aria-label="旅程列表">
+      <article class="card winter">
+        <div class="card-top">
+          <span class="date">2026.12.25 – 12.31 · 7 天</span>
+          <span class="badge">❄️ 冬季跨年</span>
+        </div>
+        <div>
+          <h2>北海道七日冬旅攻略</h2>
+          <p class="sub">洞爷湖万世阁 2 晚 → SAPPORO STREAM HOTEL 4 晚 · 有珠山缆车 × 美瑛·富良野点灯 × 朝里·小樽蓝调 × 和牛寿喜烧</p>
+        </div>
+        <div class="tags">
+          <span class="tag">ANA 联程直挂</span>
+          <span class="tag">离线地图 + GPS</span>
+          <span class="tag">日语语音/指路卡</span>
+          <span class="tag">4 家点菜器</span>
+        </div>
+        <div class="acts">
+          <a class="btn btn-primary" href="./trips/2026-12-hokkaido/">📖 打开攻略</a>
+          <a class="btn btn-ghost" href="./trips/2026-12-hokkaido/hokkaido-7days.kml" download>🗺️ 下载 KML 动线</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="date">2026.07 · 6 天</span>
+          <span class="badge">🌋 南北九州</span>
+        </div>
+        <div>
+          <h2>九州六日游攻略</h2>
+          <p class="sub">鹿儿岛火山海岸 × 指宿砂蒸 × 福冈屋台与太宰府 · 移动端离线手册</p>
+        </div>
+        <div class="tags">
+          <span class="tag">PWA 离线可用</span>
+          <span class="tag">JR 九州动线</span>
+        </div>
+        <div class="acts">
+          <a class="btn btn-primary" href="./trips/2026-07-kyushu/">📖 打开攻略</a>
+        </div>
+      </article>
+
+      <article class="card soon" aria-label="预留新旅程">
+        <div>
+          <strong style="font-size:15px;">➕ 下一趟旅程</strong>
+          <div class="sub" style="font-size:13px;">新增目录 <code>trips/YYYY-MM-slug/</code> 后即可在此挂载</div>
+        </div>
+        <span class="badge">Template Ready</span>
+      </article>
+    </section>
+
+    <footer>
+      <p>Static HTML · Zero Build · GitHub Pages Ready</p>
+    </footer>
+  </main>
+</body>
+</html>
