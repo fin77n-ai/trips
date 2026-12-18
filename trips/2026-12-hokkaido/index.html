@@ -502,6 +502,190 @@
   :root[data-theme="dark"] .m-sub-t{fill:#7BD7A2;}
   .map-stage:has(> .map-card:not([hidden])) .map-locate{bottom:auto; top:92px;}
   .prep-sub{margin:12px 0 0; font-size:13px; font-weight:800; color:var(--indigo);}
+
+  /* ============ Minimal Winter Editorial Design System (Apple × Muji) ============ */
+  :root, :root[data-theme="light"]{
+    --paper:#F5F6F8; --surface:#FFFFFF; --surface-2:#F1F3F6;
+    --ink:#0F172A; --ink-soft:#475569; --ink-faint:#94A3B8;
+    --line:rgba(15,23,42,.08);
+    --indigo:#1E3A5F; --indigo-soft:#EEF2F7;
+    --kaki:#B45309; --kaki-soft:#FEF3C7;
+    --moss:#15803D; --moss-soft:#ECFDF5;
+    --shadow:0 1px 2px rgba(15,23,42,.04),0 4px 12px rgba(15,23,42,.04);
+    --font-cjk:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB",sans-serif;
+    --font-lat:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#0B0F15; --surface:#141B24; --surface-2:#1C2532;
+      --ink:#F1F5F9; --ink-soft:#94A3B8; --ink-faint:#64748B;
+      --line:rgba(241,245,249,.09);
+      --indigo:#7DD3FC; --indigo-soft:rgba(125,211,252,.12);
+      --kaki:#FBBF24; --kaki-soft:rgba(251,191,36,.12);
+      --moss:#4ADE80; --moss-soft:rgba(74,222,128,.12);
+      --shadow:0 1px 2px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#0B0F15; --surface:#141B24; --surface-2:#1C2532;
+    --ink:#F1F5F9; --ink-soft:#94A3B8; --ink-faint:#64748B;
+    --line:rgba(241,245,249,.09);
+    --indigo:#7DD3FC; --indigo-soft:rgba(125,211,252,.12);
+    --kaki:#FBBF24; --kaki-soft:rgba(251,191,36,.12);
+    --moss:#4ADE80; --moss-soft:rgba(74,222,128,.12);
+    --shadow:0 1px 2px rgba(0,0,0,.35);
+  }
+
+  body{background:var(--paper); color:var(--ink); padding-bottom:calc(76px + env(safe-area-inset-bottom)); overflow-x:hidden;}
+  .wrap{width:100%; max-width:460px; padding:10px 14px 28px; background:var(--paper); overflow-x:hidden;}
+
+  /* 1. 极简顶部栏：合并成清爽单区 */
+  .hero{padding:2px 2px 6px; margin:0; background:none; border:none; border-radius:0; box-shadow:none;}
+  .hero .snow-scene, .hero .eyebrow, .hero .hero-meta{display:none;}
+  .hero h1{font-size:19px; font-weight:700; letter-spacing:-.02em; line-height:1.2; margin:0; display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap;}
+  .hero h1 small{font-size:12px; font-weight:500; color:var(--ink-faint); margin:0;}
+  .app-tools{margin:0 0 8px; padding:0 2px; gap:6px; justify-content:space-between; align-items:center; flex-wrap:nowrap;}
+  .app-status{font-size:12px; color:var(--ink-faint); font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .app-btn{min-height:26px; padding:3px 9px; font-size:12px; font-weight:600; border-radius:999px; background:var(--surface); border:1px solid var(--line); color:var(--ink-soft); box-shadow:none; flex:0 0 auto;}
+
+  /* 2. 今日状态条：压成 1 行轻盈提示条 */
+  .today-card{padding:8px 12px; margin:0 0 8px; border-radius:11px; background:var(--surface); border:1px solid var(--line); box-shadow:none;}
+  .today-kicker, .today-alert{display:none;}
+  .today-main{gap:8px; align-items:center;}
+  .today-copy{min-width:0;}
+  .today-title{font-size:13.5px; font-weight:700; color:var(--ink); letter-spacing:-.01em; line-height:1.25;}
+  .today-sub{font-size:12px; color:var(--ink-soft); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .today-go{min-height:28px; padding:4px 11px; font-size:12px; font-weight:600; border-radius:999px; background:var(--ink); color:var(--paper); border:none; flex:0 0 auto;}
+
+  /* 3. 顶部 Sticky 切天条：Segmented Control 质感 */
+  .daynav{position:sticky; top:6px; z-index:40; margin:0 0 12px; padding:4px; border-radius:12px; background:color-mix(in srgb, var(--surface) 90%, transparent); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid var(--line); box-shadow:0 4px 16px rgba(15,23,42,.06); gap:3px; scrollbar-width:none;}
+  .daynav::-webkit-scrollbar{display:none;}
+  .daynav #mapOpen, .daynav a[href="#toolbox"]{display:none;}
+  .daynav a{flex:0 0 auto; min-height:32px; padding:5px 10px; font-size:12px; font-weight:600; border-radius:8px; text-align:center; justify-content:center; border:none; background:transparent; color:var(--ink-soft); transition:background .15s,color .15s; white-space:nowrap;}
+  .daynav a b{color:inherit; font-weight:700;}
+  .daynav a.active-tab{background:var(--ink); color:var(--paper); box-shadow:0 1px 4px rgba(15,23,42,.16);}
+
+  /* 4. Tab 视图显隐控制（一屏只看 1 天） */
+  body[data-tab="plan"] #wxLiveBox,
+  body[data-tab="plan"] #prep,
+  body[data-tab="plan"] #overview,
+  body[data-tab="plan"] #toolbox,
+  body[data-tab="plan"] #toolsNav,
+  body[data-tab="plan"] footer{display:none;}
+  body[data-tab="plan"] .day-card{display:none;}
+  body[data-tab="plan"] .day-card.active-day{display:block;}
+
+  body[data-tab="tools"] #todayCard,
+  body[data-tab="tools"] .daynav,
+  body[data-tab="tools"] .day-card{display:none;}
+  body[data-tab="tools"] #toolsNav{display:flex;}
+
+  /* 5. 日卡：去除外层大盒子套娃，让每站独立成干净白卡 */
+  .day-card{margin:0; padding:0; background:none; border:none; border-radius:0; box-shadow:none; width:100%; overflow:visible;}
+  .day-head{padding:0 2px 10px; margin:0 0 8px; border-bottom:1px solid var(--line); gap:10px; align-items:center; background:none; border-radius:0;}
+  .day-num{width:38px; height:38px; flex:0 0 38px; border-radius:10px; background:var(--surface); border:1px solid var(--line); color:var(--ink-faint); font-size:10px; font-weight:700; letter-spacing:.06em; box-shadow:none;}
+  .day-num span{font-size:15px; font-weight:800; color:var(--ink);}
+  .day-title{min-width:0; flex:1;}
+  .day-title .h{font-size:16px; font-weight:700; letter-spacing:-.015em; color:var(--ink); line-height:1.25;}
+  .day-title .s{font-size:12px; color:var(--ink-soft); margin-top:2px; line-height:1.35; overflow-wrap:anywhere;}
+  .day-title .stay{display:inline-block; margin-top:4px; padding:1px 8px; border-radius:6px; font-size:12px; font-weight:500; background:var(--surface-2); color:var(--ink-soft); border:none;}
+  .day-wx{font-size:12px; color:var(--ink-soft); text-align:right; font-family:var(--font-lat); flex:0 0 auto;}
+  .day-wx .ic{display:none;}
+  .day-wx .stp{font-size:12px; color:var(--ink-faint); margin-top:2px;}
+
+  /* 紧凑元数据行：要点 + 预算 + 大地图合并为一排轻盈胶囊 */
+  .day-meta-row{display:flex; gap:6px; flex-wrap:wrap; margin:0 0 10px;}
+  .day-meta-pill{flex:1 1 auto; display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:34px; padding:6px 10px; border-radius:10px; background:var(--surface); border:1px solid var(--line); color:var(--ink-soft); font-size:12px; font-weight:600; cursor:pointer; font-family:inherit; white-space:nowrap;}
+  .day-meta-pill b{color:var(--ink);}
+  .day-meta-pill.accent{color:var(--indigo);}
+  .day-meta-pill.is-open{background:var(--indigo-soft); color:var(--indigo); border-color:color-mix(in srgb,var(--indigo) 30%,var(--line));}
+  .day-meta-pill svg{width:14px; height:14px; flex:0 0 14px;}
+
+  .day-tasks{padding:0; margin:0 0 10px; background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden;}
+  .day-tasks.is-collapsible{display:none;}
+  .day-tasks.is-collapsible.is-open{display:block; padding:10px 14px;}
+  .day-tasks.is-collapsible .day-tasks-title{display:none;}
+  .day-tasks.is-collapsible ul{display:grid; gap:6px; padding:0 0 0 16px; margin:0; border:none;}
+  .day-tasks li{font-size:12.5px; line-height:1.5; color:var(--ink-soft);}
+  .day-tasks li b{color:var(--ink); font-weight:600;}
+
+  details.budget{margin:0 0 10px; padding:10px 14px; border-radius:12px; background:var(--surface); border:1px solid var(--line); box-shadow:none;}
+  details.budget.is-pill-controlled:not([open]){display:none;}
+  details.budget.is-pill-controlled summary{display:none;}
+
+  .route-map{margin:0; padding:0; border:none; background:none; box-shadow:none;}
+  .route-map.is-pill-controlled{display:none;}
+  .route-map .rm-svg{display:none;}
+  .route-map .rm-open svg{width:15px; height:15px; flex:0 0 15px; display:block;}
+
+  /* 6. 站点卡：纯白卡片 + 三段式信息层级（时间标题 / 地点说明 / 对齐底部操作栏） */
+  .route{display:flex; flex-direction:column; gap:0; padding:0; margin:0;}
+  .route::before{display:none;}
+  .r-item{margin:0; padding:0;}
+  .r-pin{display:none;}
+  .r-node{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:14px 15px; box-shadow:var(--shadow); position:relative;}
+  .n-top{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin:0;}
+  .n-time{font-family:var(--font-lat); font-variant-numeric:tabular-nums; font-size:12.5px; font-weight:700; color:var(--indigo); background:var(--indigo-soft); padding:2px 7px; border-radius:6px; line-height:1.4; flex:0 0 auto;}
+  .n-name{font-size:15.5px; font-weight:700; color:var(--ink); letter-spacing:-.01em; line-height:1.35; flex:1 1 160px;}
+  .n-name .ml-badge{font-size:12px; font-weight:600; color:var(--indigo); background:var(--indigo-soft); padding:2px 7px; border-radius:6px; margin-left:6px; vertical-align:1px;}
+  .n-jp{display:block; background:none; border:none; padding:0; font-size:12px; color:var(--ink-faint); margin-top:4px; line-height:1.45;}
+  .n-jp::before{content:none !important;}
+  .n-find{font-size:13.5px; color:var(--ink-soft); line-height:1.6; margin-top:8px;}
+  .n-find b{color:var(--ink); font-weight:600;}
+  .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+  .tag{font-size:12px; font-weight:600; padding:2px 8px; border-radius:6px; background:var(--surface-2); color:var(--ink-soft); border:none;}
+  .tag.book{background:var(--kaki-soft); color:var(--kaki);}
+  .tag.free{background:var(--moss-soft); color:var(--moss);}
+  .tag.yen{background:var(--indigo-soft); color:var(--indigo);}
+
+  /* 统一底部操作栏：按钮整齐并排，再也不和标题挤在一起 */
+  .n-actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; padding-top:11px; border-top:1px solid var(--line);}
+  .n-actions .n-nav{flex:1 1 0; justify-content:center; min-height:36px; padding:7px 12px; font-size:12.5px; font-weight:600; border-radius:10px; background:var(--surface-2); color:var(--ink); border:1px solid var(--line); text-decoration:none; display:inline-flex; align-items:center; gap:5px; white-space:nowrap;}
+  .n-actions .n-nav.taxi-trig{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+  .n-actions .n-nav.n-photo{flex:0 0 auto; color:var(--ink-soft);}
+  .n-actions .n-nav svg{width:14px; height:14px; flex:0 0 14px;}
+  .ph-link{display:none;}
+
+  /* 景点图：克制圆角轻展示 */
+  figure.ph{margin:10px 0 2px; border-radius:12px; overflow:hidden; border:1px solid var(--line); background:var(--surface-2);}
+  figure.ph img{max-height:156px; width:100%; object-fit:cover; display:block; border-radius:0;}
+  figure.ph figcaption{font-size:12px; color:var(--ink-faint); padding:6px 10px; margin:0;}
+
+  /* 站间交通：极简虚线连接，去掉笨重方框 */
+  .r-seg{padding:6px 10px 6px 22px; position:relative;}
+  .r-seg::before{content:""; position:absolute; left:14px; top:0; bottom:0; border-left:1.5px dashed var(--line);}
+  .seg-box{background:none; border:none; padding:4px 0; border-radius:0; box-shadow:none;}
+  .seg-main{font-size:12.5px; color:var(--ink-soft); line-height:1.45;}
+  .seg-note{font-size:12px; color:var(--ink-faint); margin-top:2px;}
+
+  details.exp{margin-top:10px; border-radius:10px; background:var(--surface-2); border:1px solid var(--line);}
+  details.exp summary{padding:8px 12px; font-size:12.5px; font-weight:600; color:var(--ink-soft);}
+  .gmap{margin-top:14px; min-height:44px; border-radius:12px; font-size:13.5px; font-weight:600; background:var(--surface); color:var(--indigo); border:1px solid var(--line); box-shadow:var(--shadow);}
+
+  /* 7. 工具箱快捷导航 & 卡片干净化 */
+  .tools-nav{display:none; position:sticky; top:8px; z-index:40; overflow-x:auto; -webkit-overflow-scrolling:touch; gap:6px; padding:5px; margin:0 0 14px; border-radius:12px; background:color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid var(--line); box-shadow:0 4px 16px rgba(15,23,42,.06); scrollbar-width:none;}
+  .tools-nav::-webkit-scrollbar{display:none;}
+  .tools-nav a{flex:0 0 auto; text-decoration:none; color:var(--ink-soft); background:transparent; border-radius:8px; padding:7px 11px; font-size:12.5px; font-weight:600; white-space:nowrap;}
+  .tools-nav a:active{background:var(--ink); color:var(--paper);}
+  section{padding:0 0 16px;}
+  #toolbox .sec-title, #overview .sec-title{margin:4px 2px 10px;}
+  .sec-title .n{color:var(--indigo); font-size:12px; letter-spacing:.12em;}
+  .sec-title h2{font-size:17px; font-weight:700;}
+  #toolbox .tb-h{margin:16px 2px 8px; font-size:14px; font-weight:700; color:var(--ink); scroll-margin-top:62px;}
+  #prep, #overview, #wxLiveBox{scroll-margin-top:62px;}
+  .card, .flight, .prep-card, .ov-list{border-radius:14px; box-shadow:var(--shadow); border:1px solid var(--line); background:var(--surface);}
+  .wx{border-radius:12px; box-shadow:var(--shadow); border:1px solid var(--line);}
+  .phrase, .tb-btn{border-radius:12px; box-shadow:none; border:1px solid var(--line); background:var(--surface);}
+
+  /* 8. 隐藏重复的右下角悬浮地图按钮 */
+  #rmFab{display:none !important;}
+
+  /* 9. 底部固定 3 Tab 导航栏（iOS 极简毛玻璃 + 1.5px 线性 SVG） */
+  .tabbar{position:fixed; left:0; right:0; bottom:0; z-index:90; display:grid; grid-template-columns:repeat(3,1fr); gap:4px; padding:6px 16px calc(6px + env(safe-area-inset-bottom)); background:color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border-top:1px solid var(--line);}
+  .tabbar button{appearance:none; border:none; background:transparent; color:var(--ink-faint); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:48px; border-radius:10px; font:inherit; font-size:12px; font-weight:600; cursor:pointer; padding:4px 0; transition:color .15s;}
+  .tabbar button svg{width:21px; height:21px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;}
+  .tabbar button.active{color:var(--ink);}
+  .tabbar button:active{opacity:.65;}
 </style>
 </head>
 <body>
@@ -576,6 +760,16 @@
     </div>
     <div class="today-alert" id="todayAlert">❄️ 16:03 日落，户外景点都排在下午 4 点前</div>
   </div>
+  <nav class="tools-nav" id="toolsNav" aria-label="工具快捷跳转">
+    <a href="#prep">行前清单</a>
+    <a href="#overview">七天总览</a>
+    <a href="#tb-phrases">日语卡</a>
+    <a href="#tb-menus">点菜器</a>
+    <a href="#tb-shop">购物</a>
+    <a href="#tb-flights">航班酒店</a>
+    <a href="#wxLiveBox">天气</a>
+  </nav>
+
   <div class="wx-scroll today-wx" id="wxLiveBox">
     <div class="wx"><div class="day">札幌</div><div class="ic" id="wx-sap-ic">🌨</div><div class="tmp" id="wx-sap-t">-1<small>/-6°C</small></div><div class="day" id="wx-sap-w">实时拉取中</div></div>
     <div class="wx"><div class="day">洞爷湖</div><div class="ic" id="wx-toy-ic">❄️</div><div class="tmp" id="wx-toy-t">0<small>/-5°C</small></div><div class="day" id="wx-toy-w">实时拉取中</div></div>
@@ -1330,7 +1524,7 @@
   <section id="toolbox">
     <div class="sec-title"><span class="n">TOOLBOX</span><h2>工具箱 · 要用的时候再翻</h2></div>
 
-    <div class="tb-h">🗣️ 日语语音卡 · 点一下全屏放大并朗读</div>
+    <div class="tb-h" id="tb-phrases">🗣️ 日语语音卡 · 点一下全屏放大并朗读</div>
     <div class="phrase-grid">
       <button class="phrase" type="button" data-jp="19時半に2名で予約しています。確認をお願いします。" data-reading="Juu-ku-ji han ni nimei de yoyaku shite imasu. Kakunin o onegai shimasu." data-cn="我预约了 19:30 两位，麻烦帮我确认。（D6 禅 寿喜烧）"><b>🥩 我有预约</b><span>19時半に2名で予約</span></button>
       <button class="phrase" type="button" data-jp="免税（めんぜい）の手続きをお願いします。パスポートはこれです。" data-reading="Menzei no tetsuzuki o onegai shimasu. Pasupooto wa kore desu." data-cn="麻烦帮我办退税登记，这是护照。（D4 买 NANGA；&gt;100ml 液体别走退税）"><b>🧥 办退税</b><span>免税手続きお願いします</span></button>
@@ -1342,7 +1536,7 @@
       <button class="phrase" type="button" data-jp="サッポロクラシック生ビールを二杯お願いします。" data-reading="Sapporo Kurashikku nama biiru o nihai onegai shimasu." data-cn="来两杯北海道限定札幌 Classic 生啤！"><b>🍺 两杯限定生啤</b><span>クラシック生を二杯</span></button>
     </div>
 
-    <div class="tb-h">📖 点菜器 · 选好直接给店员看</div>
+    <div class="tb-h" id="tb-menus">📖 点菜器 · 选好直接给店员看</div>
     <div class="tb-grid">
       <button class="tb-btn" type="button" data-open="mm-hanamaru">🍣 根室花丸<small>D3</small></button>
       <button class="tb-btn" type="button" data-open="mm-daruma">🥩 达摩烤羊肉<small>D4</small></button>
@@ -1350,7 +1544,7 @@
       <button class="tb-btn" type="button" data-open="mm-soupcurry">🍲 汤咖喱<small>D5</small></button>
     </div>
 
-    <div class="tb-h">🛍️ 购物清单 · 点一下打勾（自动保存）</div>
+    <div class="tb-h" id="tb-shop">🛍️ 购物清单 · 点一下打勾（自动保存）</div>
     <div class="card">
       <div class="tb-sub">💃 她的心愿单（D4 札幌 · D6 小樽）</div>
       <ul class="chk-list">
@@ -1377,7 +1571,7 @@
       </ul>
     </div>
 
-    <div class="tb-h">✈️ 航班</div>
+    <div class="tb-h" id="tb-flights">✈️ 航班</div>
     <div class="flight">
       <div class="flt-row">
         <span class="flt-code">NH972</span>
@@ -1435,6 +1629,21 @@
     行程 by 幽默伙伴 D 🐧 · 可离线 · 可添加到手机主屏幕
   </footer>
 </div>
+
+<nav class="tabbar" id="tabbar" aria-label="主导航">
+  <button type="button" data-tab="plan" class="active" aria-current="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    <span>行程</span>
+  </button>
+  <button type="button" data-tab="map">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+    <span>地图</span>
+  </button>
+  <button type="button" data-tab="tools">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span>工具</span>
+  </button>
+</nav>
 
 <script>
 (function(){
@@ -1541,7 +1750,7 @@
   });
 
   // Hotel nights pill on each day card (stay plan is locked: 2 nights Toyako + 4 nights Sapporo)
-  var hotelNights={d1:'🏨 今晚 · 万世阁 第1晚',d2:'🏨 今晚 · 万世阁 第2晚',d3:'🏨 今晚 · Stream 第1晚',d4:'🏨 今晚 · Stream 第2晚',d5:'🏨 今晚 · Stream 第3晚',d6:'🏨 今晚 · Stream 第4晚',d7:'✈️ 今晚 · 飞回上海'};
+  var hotelNights={d1:'今晚 · 万世阁 第1晚',d2:'今晚 · 万世阁 第2晚',d3:'今晚 · Stream 第1晚',d4:'今晚 · Stream 第2晚',d5:'今晚 · Stream 第3晚',d6:'今晚 · Stream 第4晚',d7:'今晚 · 飞回上海'};
   Object.keys(hotelNights).forEach(function(did){
     var card=document.getElementById(did);
     var titleBox=card&&card.querySelector('.day-title');
@@ -1716,7 +1925,146 @@
   }
   // once the trip starts the pre-trip list folds away so today's route sits right under the card
   if(japanDate>='2026-12-25') document.getElementById('prepCard').open=false;
-  document.getElementById('todayGo').addEventListener('click',function(){ document.getElementById(prepTarget?'prep':target.id).scrollIntoView({behavior:'smooth'}); });
+
+  // ============ App-Shell 3-Tab + 一屏一天控制器 ============
+  var activeDayId=target.id||'d1';
+  var tabBtns=[].slice.call(document.querySelectorAll('#tabbar button[data-tab]'));
+  var dayCards=[].slice.call(document.querySelectorAll('.day-card'));
+  var dayNavLinks=[].slice.call(document.querySelectorAll('.daynav a[href^="#d"]'));
+  function setTab(tab,noScroll){
+    var nextTab=tab==='tools'?'tools':'plan';
+    document.body.setAttribute('data-tab',nextTab);
+    tabBtns.forEach(function(b){
+      var on=b.getAttribute('data-tab')===nextTab;
+      b.classList.toggle('active',on);
+      if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
+    });
+    if(!noScroll) window.scrollTo({top:0,behavior:'auto'});
+  }
+  function selectDay(dayId,scrollTop){
+    if(!/^d[1-7]$/.test(dayId)) dayId='d1';
+    activeDayId=dayId;
+    setTab('plan',true);
+    dayCards.forEach(function(c){ c.classList.toggle('active-day',c.id===dayId); });
+    dayNavLinks.forEach(function(a){
+      var on=a.getAttribute('href')==='#'+dayId;
+      a.classList.toggle('active-tab',on);
+      if(on&&a.scrollIntoView) a.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+    });
+    if(scrollTop) requestAnimationFrame(function(){ window.scrollTo({top:0,behavior:'auto'}); });
+  }
+  function jumpToId(id){
+    if(!id) return;
+    var clean=id.replace(/^#/,'');
+    if(/^d[1-7]$/.test(clean)){ selectDay(clean,true); return; }
+    var el=document.getElementById(clean);
+    if(!el) return;
+    var parentDay=el.closest('.day-card');
+    if(parentDay){ selectDay(parentDay.id,false); setTimeout(function(){ el.scrollIntoView({behavior:'smooth',block:'start'}); },30); return; }
+    setTab('tools',true);
+    if(clean==='prep'){ var pc=document.getElementById('prepCard'); if(pc) pc.open=true; }
+    setTimeout(function(){ el.scrollIntoView({behavior:'smooth',block:'start'}); },30);
+  }
+  window.__tripNav={setTab:setTab,selectDay:selectDay,jumpTo:jumpToId,getDayNum:function(){ return +activeDayId.slice(1)||1; }};
+  dayNavLinks.forEach(function(a){
+    a.addEventListener('click',function(e){ e.preventDefault(); selectDay(a.getAttribute('href').slice(1),true); });
+  });
+  document.querySelectorAll('#overview .ov-row[data-day]').forEach(function(row){
+    row.addEventListener('click',function(e){ e.preventDefault(); selectDay('d'+row.getAttribute('data-day'),true); });
+  });
+  document.getElementById('todayGo').addEventListener('click',function(){
+    if(prepTarget) jumpToId('prep'); else selectDay(target.id,true);
+  });
+  tabBtns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=b.getAttribute('data-tab');
+      if(t==='map'){ var mo=document.getElementById('mapOpen'); if(mo) mo.click(); return; }
+      setTab(t);
+    });
+  });
+  addEventListener('hashchange',function(){ if(location.hash) jumpToId(location.hash); });
+  if(location.hash){ jumpToId(location.hash); } else { selectDay(activeDayId,false); }
+
+  // ============ 极简视觉清洗：去表情杂讯 + 三段式行动卡 + 折叠今日要点 ============
+  (function polishUI(){
+    var leadEmoji=/^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F\u200D\s]+/u;
+    function stripLead(el){
+      if(!el) return;
+      var n=el.firstChild;
+      while(n&&n.nodeType===3){
+        var cleaned=n.nodeValue.replace(leadEmoji,'');
+        if(cleaned!==n.nodeValue){ n.nodeValue=cleaned; }
+        if(cleaned.trim()) break;
+        n=n.nextSibling;
+      }
+    }
+    var icPin='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
+    var icCar='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18 10l-2-4H8L6 10l-2.5 1.1C2.7 11.3 2 12.1 2 13v3c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>';
+    var icImg='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>';
+    var icMap='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>';
+
+    // 1. 清理杂乱前缀表情与后缀表情
+    document.querySelectorAll('.n-name,.tb-h,.tb-sub,.seg-main,.rm-open,.budget summary,.prep-card > summary span:first-child,.pitfall-card > summary,.day-wx .stp,.app-btn,.today-alert,.day-title .stay,.today-title').forEach(function(el){
+      stripLead(el);
+      if(el.classList.contains('today-title')) el.textContent=el.textContent.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu,'').trim();
+    });
+
+    // 2. 把每站按钮移至卡片底部对齐操作栏，换线性 SVG 图标
+    document.querySelectorAll('.r-node').forEach(function(node){
+      var btns=[].slice.call(node.querySelectorAll('.n-top > .n-nav, .ph-link > .n-nav'));
+      if(!btns.length) return;
+      var bar=document.createElement('div'); bar.className='n-actions';
+      btns.forEach(function(b){
+        if(b.classList.contains('taxi-trig')) b.innerHTML=icCar+'<span>给司机看</span>';
+        else if(b.classList.contains('n-photo')) b.innerHTML=icImg+'<span>实景</span>';
+        else b.innerHTML=icPin+'<span>导航</span>';
+        bar.appendChild(b);
+      });
+      var exp=node.querySelector('details.exp');
+      if(exp) node.insertBefore(bar,exp); else node.appendChild(bar);
+    });
+
+    // 3. 把「要点 + 预算 + 大地图」合并成一排紧凑胶囊条
+    document.querySelectorAll('.day-card').forEach(function(card){
+      var head=card.querySelector('.day-head');
+      var tasks=card.querySelector('.day-tasks');
+      var budget=card.querySelector('details.budget');
+      var rmap=card.querySelector('.route-map');
+      if(!head) return;
+      var row=document.createElement('div'); row.className='day-meta-row';
+      if(tasks){
+        var cnt=tasks.querySelectorAll('li').length;
+        tasks.classList.add('is-collapsible');
+        var p1=document.createElement('button'); p1.type='button'; p1.className='day-meta-pill';
+        p1.innerHTML='<span>要点 <b>'+cnt+'</b></span>';
+        p1.addEventListener('click',function(){
+          var open=tasks.classList.toggle('is-open');
+          p1.classList.toggle('is-open',open);
+        });
+        row.appendChild(p1);
+      }
+      if(budget){
+        budget.classList.add('is-pill-controlled');
+        var sumB=budget.querySelector('summary b');
+        var p2=document.createElement('button'); p2.type='button'; p2.className='day-meta-pill';
+        p2.innerHTML='<span>预算 <b>'+(sumB?sumB.textContent:'查看')+'</b></span>';
+        p2.addEventListener('click',function(){
+          budget.open=!budget.open;
+          p2.classList.toggle('is-open',budget.open);
+        });
+        row.appendChild(p2);
+      }
+      if(rmap){
+        rmap.classList.add('is-pill-controlled');
+        var thumb=rmap.querySelector('.rm-thumb');
+        var p3=document.createElement('button'); p3.type='button'; p3.className='day-meta-pill accent';
+        p3.innerHTML=icMap+'<span>路线图</span>';
+        p3.addEventListener('click',function(){ if(thumb) thumb.click(); });
+        row.appendChild(p3);
+      }
+      head.insertAdjacentElement('afterend',row);
+    });
+  })();
 
   // Live Weather Fetch (Open-Meteo JMA model, no API key required)
   var cities=[
@@ -2194,7 +2542,7 @@
       var pop=new lib.Popup({offset:18,closeButton:true}).setHTML(popHtml);
       pop.on('open',function(){
         var jb=pop.getElement().querySelector('[data-jump]');
-        if(jb) jb.addEventListener('click',function(){ closeRm(); var tgt=document.getElementById(sp.a); if(tgt) tgt.scrollIntoView({behavior:'smooth'}); });
+        if(jb) jb.addEventListener('click',function(){ closeRm(); if(window.__tripNav) window.__tripNav.jumpTo(sp.a); else { var tgt=document.getElementById(sp.a); if(tgt) tgt.scrollIntoView({behavior:'smooth'}); } });
       });
       var mk=new lib.Marker({element:el}).setLngLat([sp.x,sp.y]).setPopup(pop).addTo(mlMap);
       mlMarkers.push(mk); mlPopups[sp.k]={mk:mk,sp:sp};
@@ -2282,9 +2630,9 @@
     var b=e.target.closest('[data-day]'); if(!b) return;
     show(+b.getAttribute('data-day'));
   });
-  // the old top-bar 地图 chip now opens the same big map
+  // the old top-bar 地图 chip now opens the same big map on the active day
   var oldOpen=document.getElementById('mapOpen');
-  if(oldOpen){ var nb=oldOpen.cloneNode(true); oldOpen.parentNode.replaceChild(nb,oldOpen); nb.addEventListener('click',function(){ openRm(); }); }
+  if(oldOpen){ var nb=oldOpen.cloneNode(true); oldOpen.parentNode.replaceChild(nb,oldOpen); nb.addEventListener('click',function(){ openRm(window.__tripNav?window.__tripNav.getDayNum():view.day); }); }
   // back from 全程 to the big map
   document.getElementById('mapClose').addEventListener('click',function(){ if(backToRm){ backToRm=false; openRm(); } });
   addEventListener('keydown',function(e){
