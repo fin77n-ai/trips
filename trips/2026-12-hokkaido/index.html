@@ -324,6 +324,15 @@
   .phrase b{display:block; font-size:12.5px; line-height:1.35;}.phrase span{display:block; margin-top:4px; color:var(--kaki); font-size:12px; font-weight:700;}
   .phrase-ovl,.taxi-ovl{align-items:center; padding:20px;}
   .phrase-sheet{width:100%; max-width:410px; padding:24px 18px; border-radius:20px; background:var(--surface); text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.45);}
+  .ai-chips{display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin:10px 0 14px;}
+  .ai-chip{border:1px solid var(--line); background:var(--surface-2); color:var(--ink); border-radius:999px; padding:6px 11px; font:700 12px/1 var(--font-cjk); cursor:pointer;}
+  .ai-chip.active{background:var(--indigo); color:#fff; border-color:var(--indigo);}
+  .ai-acts{display:flex; flex-direction:column; gap:9px;}
+  .ai-btn{display:block; width:100%; border:0; border-radius:12px; padding:12px 14px; font:800 14px/1.2 var(--font-cjk); text-align:center; text-decoration:none; cursor:pointer;}
+  .ai-btn.pri{background:var(--indigo); color:#fff;}
+  .ai-btn.sec{background:var(--surface-2); color:var(--ink); border:1px solid var(--line);}
+  .ai-btn.gem{background:var(--kaki); color:#fff;}
+  .ai-msg{min-height:18px; margin:10px 0 6px; font-size:13px; font-weight:700; color:var(--kaki);}
   .phrase-jp{font-size:25px; font-weight:800; line-height:1.45; color:var(--ink);}
   .phrase-reading{margin-top:10px; color:var(--kaki); font:700 13.5px/1.5 var(--font-lat);}
   .phrase-cn{margin-top:8px; color:var(--ink-soft); font-size:13.5px;}
@@ -422,6 +431,23 @@
   .rm-top{display:flex;align-items:center;gap:10px;padding:10px 14px 4px;} .rm-top h3{margin:0;font-size:17px;flex:1;}
   .rm-tabs{padding:4px 12px 8px;}
   .rm-stage{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;touch-action:none;margin:0 10px;border-radius:18px;background:#F3EFE7;}
+  .ml-map{position:absolute;inset:0;width:100%;height:100%;z-index:2;touch-action:pan-x pan-y;}
+  .ml-map[hidden]{display:none!important;}
+  .ml-pin{width:28px;height:28px;border-radius:50%;color:#fff;border:2.5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.32);display:flex;align-items:center;justify-content:center;font:800 12px/1 var(--font-cjk);cursor:pointer;}
+  .ml-pin.alt{width:22px;height:22px;opacity:.78;border-style:dashed;font-size:11px;}
+  .ml-pop{font:400 13px/1.4 var(--font-cjk);color:var(--ink);min-width:185px;}
+  .ml-pop b{display:block;font-size:14px;margin-bottom:2px;}
+  .ml-pop small{display:block;color:var(--ink-soft);font-size:12px;margin-bottom:8px;}
+  .ml-pop-acts{display:flex;gap:6px;}
+  .ml-pop-acts a,.ml-pop-acts button{flex:1;text-align:center;border:0;border-radius:8px;padding:7px 8px;font:700 12px/1 var(--font-cjk);text-decoration:none;cursor:pointer;}
+  .ml-pop-go{background:var(--indigo);color:#fff;}
+  .ml-pop-day{background:var(--surface-2);color:var(--ink);}
+  .ml-list{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;}
+  .ml-row{display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:8px 10px;font:600 13px/1.3 var(--font-cjk);cursor:pointer;}
+  .ml-row i{flex:0 0 22px;height:22px;border-radius:50%;color:#fff;font:800 12px/22px var(--font-cjk);text-align:center;font-style:normal;}
+  .ml-row span{flex:1;min-width:0;}
+  .ml-row small{display:block;font-weight:500;font-size:12px;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .ml-row a{flex:0 0 auto;padding:5px 8px;border-radius:8px;background:var(--surface-2);color:var(--indigo);font:700 12px/1 var(--font-cjk);text-decoration:none;}
   .rm-pan{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform;}
   .rm-pan .rm-svg{box-shadow:none;border-radius:0;}
   .rm-zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;}
@@ -533,6 +559,7 @@
 
   <nav class="app-tools" aria-label="应用工具">
     <span class="app-status" id="appStatus">● 行程可离线</span>
+    <button class="app-btn" id="aiOpen" type="button" aria-label="让 Gemini 帮我解决路上问题">✨ 问 AI</button>
     <button class="app-btn" id="installApp" type="button" hidden>装到桌面</button>
     <button class="app-btn" id="themeToggle" type="button" aria-label="切换明暗主题">◐ 主题</button>
   </nav>
@@ -1223,11 +1250,12 @@
   <button class="rm-fab" id="rmFab" type="button" aria-label="打开路线大地图">🗺️<span>地图</span></button>
   <div class="rm-ovl" id="rmOvl" role="dialog" aria-label="路线大地图" hidden>
     <div class="rm-top">
-      <h3>🗺️ 路线大地图</h3>
+      <h3>🗺️ 实景路线地图</h3>
+      <a class="app-btn" href="./hokkaido-7days.kml" download="hokkaido-7days.kml" style="text-decoration:none;" aria-label="下载 KML 导入 Google My Maps">📥 KML</a>
       <button class="map-close" id="rmClose" type="button" aria-label="关闭大地图">✕</button>
     </div>
     <div class="map-chips rm-tabs" id="rmTabs"></div>
-    <div class="rm-stage" id="rmStage"><div class="rm-pan" id="rmPan"></div>
+    <div class="rm-stage" id="rmStage"><div class="ml-map" id="mlMap" hidden></div><div class="rm-pan" id="rmPan"></div>
       <div class="rm-zoom"><button type="button" data-z="1.4" aria-label="放大">＋</button><button type="button" data-z="0.7" aria-label="缩小">－</button><button type="button" data-z="0" aria-label="还原">⟲</button></div>
       <div class="rm-hint">双指放大 · 拖动看细节</div>
     </div>
@@ -1271,6 +1299,30 @@
         <button class="phrase-speak" id="taxiSpeak" type="button">▶ 语音读给司机听</button>
         <button class="phrase-close" id="taxiClose" type="button">关闭</button>
       </div>
+    </div>
+  </div>
+
+  <div class="taxi-ovl" id="aiOvl" role="dialog" aria-label="随行 AI 助手" hidden>
+    <div class="phrase-sheet">
+      <div style="font-size:12px;font-weight:800;color:var(--indigo);letter-spacing:.08em;margin-bottom:6px;">✨ 随行 AI 地陪（Gemini）</div>
+      <div style="font-size:13px;color:var(--ink-soft);">选好当天，一键复制行程与硬约束发给 Gemini 救急</div>
+      <div class="ai-chips" id="aiDays">
+        <button class="ai-chip" type="button" data-ai-day="all">全程链接</button>
+        <button class="ai-chip" type="button" data-ai-day="d1">D1</button>
+        <button class="ai-chip" type="button" data-ai-day="d2">D2</button>
+        <button class="ai-chip" type="button" data-ai-day="d3">D3</button>
+        <button class="ai-chip" type="button" data-ai-day="d4">D4</button>
+        <button class="ai-chip" type="button" data-ai-day="d5">D5</button>
+        <button class="ai-chip" type="button" data-ai-day="d6">D6</button>
+        <button class="ai-chip" type="button" data-ai-day="d7">D7</button>
+      </div>
+      <div class="ai-acts">
+        <button class="ai-btn pri" id="aiCopyPrompt" type="button">📋 一键复制发给 Gemini（最稳）</button>
+        <a class="ai-btn gem" href="https://gemini.google.com/app" target="_blank" rel="noopener">✨ 打开 Gemini 粘贴提问</a>
+        <button class="ai-btn sec" id="aiCopyLink" type="button">🔗 只复制 AI 专供链接 (llms.txt)</button>
+      </div>
+      <div class="ai-msg" id="aiMsg" role="status"></div>
+      <button class="phrase-close" id="aiClose" type="button" style="width:100%;">关闭</button>
     </div>
   </div>
 
@@ -1549,6 +1601,61 @@
   });
   document.getElementById('taxiClose').addEventListener('click',function(){ taxiOvl.hidden=true; });
   taxiOvl.addEventListener('click',function(e){ if(e.target===taxiOvl) taxiOvl.hidden=true; });
+  var aiOvl=document.getElementById('aiOvl'),aiMsg=document.getElementById('aiMsg'),aiDay='d1';
+  var AI_LLMS_URL=new URL('./llms.txt',location.href).href;
+  function aiSetDay(d){
+    aiDay=d;
+    document.querySelectorAll('#aiDays .ai-chip').forEach(function(b){ b.classList.toggle('active',b.getAttribute('data-ai-day')===d); });
+    aiMsg.textContent='';
+  }
+  function aiExtractDay(did){
+    var card=document.getElementById(did); if(!card) return '';
+    var h=card.querySelector('.day-title .h'),s=card.querySelector('.day-title .s');
+    var lines=[(h?h.textContent.trim():did.toUpperCase())+(s?'（'+s.textContent.trim()+'）':'')];
+    card.querySelectorAll('.day-tasks li').forEach(function(li){ lines.push('· 必记：'+li.textContent.replace(/\s+/g,' ').trim()); });
+    card.querySelectorAll('.route .r-node,.route .r-seg').forEach(function(el){
+      if(el.classList.contains('r-seg')){
+        var sm=el.querySelector('.seg-main'); if(sm) lines.push('  交通：'+sm.textContent.replace(/\s+/g,' ').trim());
+      } else {
+        var t=el.querySelector('.n-time'),n=el.querySelector('.n-name'),j=el.querySelector('.n-jp'),f=el.querySelector('.n-find');
+        var row='- '+(t?t.textContent.trim()+' ':'')+(n?n.textContent.trim():'')+(j?'（'+j.textContent.trim()+'）':'');
+        if(f) row+='：'+f.textContent.replace(/\s+/g,' ').trim();
+        lines.push(row);
+        el.querySelectorAll('details.exp').forEach(function(ex){
+          var sum=ex.querySelector('summary'),bd=ex.querySelector('.exp-bd');
+          if(sum&&bd) lines.push('  ['+sum.textContent.trim()+'] '+bd.textContent.replace(/\s+/g,' ').trim());
+        });
+      }
+    });
+    return lines.join('\n');
+  }
+  function aiBuildPrompt(){
+    var rules='你是我的北海道七日冬旅（2026.12.25–12.31 情侣慢游·两人两箱）随行地陪。完整手册：'+AI_LLMS_URL+'\n硬边界：不滑雪、不泡温泉/私汤；16:03 日落；Plan B 1:1 替换不叠加；退税新制羽田 T2 查验，>100ml 液体含税塞 CTS 托运箱；道南巴士/SHO-RIN/鳥で只收现金；洞爷叫车 0142-75-2277。\n回答请先给直接结论+精确日文店名+耗时，需要沟通时附一句大字日文。';
+    if(aiDay==='all') return rules+'\n\n请先读完上面的完整手册链接，准备好帮我解决路上突发问题。我现在遇到的情况是：';
+    return rules+'\n\n【当前日程 · '+aiDay.toUpperCase()+'】\n'+aiExtractDay(aiDay)+'\n\n我现在遇到的情况是：';
+  }
+  function aiCopy(text,okText){
+    function done(){ aiMsg.textContent=okText; }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta=document.createElement('textarea'); ta.value=text; ta.style.cssText='position:fixed;opacity:0;';
+      document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ aiMsg.textContent='请手动复制：'+AI_LLMS_URL; }
+      document.body.removeChild(ta);
+    }
+  }
+  document.getElementById('aiOpen').addEventListener('click',function(){
+    var cur=typeof today!=='undefined'&&today?today.id:'d1';
+    aiSetDay(cur); aiOvl.hidden=false;
+  });
+  document.getElementById('aiDays').addEventListener('click',function(e){
+    var b=e.target.closest('[data-ai-day]'); if(b) aiSetDay(b.getAttribute('data-ai-day'));
+  });
+  document.getElementById('aiCopyPrompt').addEventListener('click',function(){ aiCopy(aiBuildPrompt(),'✅ 已复制！点下面「打开 Gemini」直接粘贴就行'); });
+  document.getElementById('aiCopyLink').addEventListener('click',function(){ aiCopy(AI_LLMS_URL,'✅ 已复制 llms.txt 链接，直接发给 Gemini 或做 Gem 知识源'); });
+  document.getElementById('aiClose').addEventListener('click',function(){ aiOvl.hidden=true; });
+  aiOvl.addEventListener('click',function(e){ if(e.target===aiOvl) aiOvl.hidden=true; });
 
   // Phrase Overlay
   var phraseOvl=document.getElementById('phraseOvl');
@@ -1905,7 +2012,7 @@
   document.getElementById('mapClose').addEventListener('click',mapCloseOvl);
   addEventListener('keydown',function(e){
     if(e.key!=='Escape') return;
-    var top=[phraseOvl,taxiOvl,ovl].concat([].slice.call(document.querySelectorAll('.menu-modal'))).find(function(o){return !o.hidden;});
+    var top=[phraseOvl,taxiOvl,aiOvl,ovl].concat([].slice.call(document.querySelectorAll('.menu-modal'))).find(function(o){return !o.hidden;});
     if(top) top.hidden=true; else if(!mapOvl.hidden) mapCloseOvl();
   });
   mapLocate.addEventListener('click',function(){
@@ -2020,8 +2127,117 @@
   } else thumbs.forEach(function(t){ ensure(t.querySelector('.rm-base')); });
 
   // ---- big map: one floating button, D1–D7 tabs + 全程 ----
-  var ovl=document.getElementById('rmOvl'),stage=document.getElementById('rmStage'),pan=document.getElementById('rmPan'),sheet=document.getElementById('rmSheet'),tabs=document.getElementById('rmTabs');
-  var view={s:1,x:0,y:0,base:1,day:1},backToRm=false;
+  var ovl=document.getElementById('rmOvl'),stage=document.getElementById('rmStage'),pan=document.getElementById('rmPan'),sheet=document.getElementById('rmSheet'),tabs=document.getElementById('rmTabs'),mlEl=document.getElementById('mlMap');
+  var view={s:1,x:0,y:0,base:1,day:0},backToRm=false;
+  var mlLib=null,mlMap=null,mlReady=false,mlMarkers=[],mlPopups={};
+  function mlLoad(){
+    if(mlLib) return mlLib;
+    if(window.maplibregl){ mlLib=Promise.resolve(window.maplibregl); return mlLib; }
+    mlLib=new Promise(function(res,rej){
+      var css=document.createElement('link'); css.rel='stylesheet'; css.href='https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css'; document.head.appendChild(css);
+      var sc=document.createElement('script'); sc.src='https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js';
+      sc.onload=function(){ window.maplibregl?res(window.maplibregl):rej(new Error('no maplibregl')); };
+      sc.onerror=rej; document.head.appendChild(sc);
+    });
+    return mlLib;
+  }
+  function mlEnsure(){
+    if(mlMap) return Promise.resolve(mlMap);
+    return mlLoad().then(function(lib){
+      mlEl.hidden=false;
+      pan.style.display='none';
+      stage.querySelector('.rm-zoom').style.display='none';
+      stage.querySelector('.rm-hint').style.display='none';
+      mlMap=new lib.Map({container:'mlMap',style:'https://tiles.openfreemap.org/styles/liberty',center:[141.35,43.06],zoom:7.5,attributionControl:true});
+      mlMap.addControl(new lib.NavigationControl({showCompass:true}),'top-right');
+      mlMap.addControl(new lib.GeolocateControl({positionOptions:{enableHighAccuracy:true},trackUserLocation:true}),'top-right');
+      return new Promise(function(res){
+        mlMap.on('load',function(){ mlReady=true; res(mlMap); });
+        mlMap.on('error',function(){ if(!mlReady){ mlEl.hidden=true; pan.style.display=''; stage.querySelector('.rm-zoom').style.display=''; stage.querySelector('.rm-hint').style.display=''; } });
+      });
+    });
+  }
+  function mlClear(){
+    mlMarkers.forEach(function(m){ m.remove(); }); mlMarkers=[]; mlPopups={};
+    for(var d=1;d<=7;d++){
+      if(mlMap.getLayer('ml-line-'+d)) mlMap.removeLayer('ml-line-'+d);
+      if(mlMap.getSource('ml-src-'+d)) mlMap.removeSource('ml-src-'+d);
+    }
+  }
+  function mlRender(d){
+    if(!mlMap||!mlReady) return;
+    mlClear();
+    var lib=window.maplibregl,bounds=new lib.LngLatBounds(),hasBounds=false;
+    var days=d===0?[1,2,3,4,5,6,7]:[d];
+    days.forEach(function(dayNum){
+      var keys=MAP_ROUTES[dayNum]||[],coords=[];
+      keys.forEach(function(k){ var sp=mapSpot(k); if(sp){ coords.push([sp.x,sp.y]); bounds.extend([sp.x,sp.y]); hasBounds=true; } });
+      if(coords.length>=2){
+        mlMap.addSource('ml-src-'+dayNum,{type:'geojson',data:{type:'Feature',geometry:{type:'LineString',coordinates:coords}}});
+        mlMap.addLayer({id:'ml-line-'+dayNum,type:'line',source:'ml-src-'+dayNum,layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':DAY_COLORS[dayNum]||'#1E4E79','line-width':d===0?3.5:5,'line-opacity':d===0?0.78:0.9}});
+      }
+    });
+    var placed={},seqMap={};
+    if(d>0){ (MAP_ROUTES[d]||[]).forEach(function(k,idx){ if(!seqMap[k]) seqMap[k]=idx+1; }); }
+    MAP_SPOTS.forEach(function(sp){
+      var inDay=d===0?(sp.d&&sp.d.length>0):((MAP_ROUTES[d]||[]).indexOf(sp.k)>=0||sp.d.indexOf(d)>=0||sp.a==='d'+d);
+      if(!inDay||placed[sp.k]) return;
+      placed[sp.k]=true;
+      var isAlt=d>0&&!seqMap[sp.k]&&sp.d.indexOf(d)<0;
+      var dayTag=d>0?d:(sp.d[0]||1),col=DAY_COLORS[dayTag]||'#1E4E79';
+      var el=document.createElement('div');
+      el.className='ml-pin'+(isAlt?' alt':'');
+      el.style.background=col;
+      el.textContent=d>0?(seqMap[sp.k]||(sp.c==='hotel'?'🏨':'备')):('D'+dayTag);
+      var gUrl='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(sp.q||sp.n);
+      var popHtml='<div class="ml-pop"><b>'+sp.n+'</b><small>'+(sp.q||'')+(isAlt?' · 备选/Plan B':'')+'</small><div class="ml-pop-acts"><a class="ml-pop-go" href="'+gUrl+'" target="_blank" rel="noopener">📍 Google 导航</a><button class="ml-pop-day" type="button" data-jump="'+sp.a+'">📄 看行程</button></div></div>';
+      var pop=new lib.Popup({offset:18,closeButton:true}).setHTML(popHtml);
+      pop.on('open',function(){
+        var jb=pop.getElement().querySelector('[data-jump]');
+        if(jb) jb.addEventListener('click',function(){ closeRm(); var tgt=document.getElementById(sp.a); if(tgt) tgt.scrollIntoView({behavior:'smooth'}); });
+      });
+      var mk=new lib.Marker({element:el}).setLngLat([sp.x,sp.y]).setPopup(pop).addTo(mlMap);
+      mlMarkers.push(mk); mlPopups[sp.k]={mk:mk,sp:sp};
+      if(!isAlt){ bounds.extend([sp.x,sp.y]); hasBounds=true; }
+    });
+    if(hasBounds){ mlMap.fitBounds(bounds,{padding:{top:42,bottom:42,left:36,right:36},maxZoom:d===0?9.2:14.8,duration:650}); }
+  }
+  function mlSheet(d){
+    sheet.innerHTML='';
+    if(d===0){
+      var list=document.createElement('div'); list.className='ml-list';
+      for(var i=1;i<=7;i++){
+        var card=document.querySelector('#d'+i+' .day-title .h');
+        var sub=document.querySelector('#d'+i+' .day-title .s');
+        var row=document.createElement('button'); row.type='button'; row.className='ml-row';
+        row.innerHTML='<i style="background:'+(DAY_COLORS[i]||'#1E4E79')+'">D'+i+'</i><span>'+(card?card.textContent.trim():'Day '+i)+'<small>'+(sub?sub.textContent.trim():'')+'</small></span>';
+        (function(dayNum){ row.addEventListener('click',function(){ show(dayNum); }); })(i);
+        list.appendChild(row);
+      }
+      sheet.appendChild(list);
+      return;
+    }
+    var keys=MAP_ROUTES[d]||[],seen={},list=document.createElement('div'); list.className='ml-list';
+    keys.forEach(function(k,idx){
+      if(seen[k]) return; seen[k]=true;
+      var sp=mapSpot(k); if(!sp) return;
+      var row=document.createElement('button'); row.type='button'; row.className='ml-row';
+      var gUrl='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(sp.q||sp.n);
+      row.innerHTML='<i style="background:'+(DAY_COLORS[d]||'#1E4E79')+'">'+(idx+1)+'</i><span>'+sp.n+'<small>'+(sp.q||'')+'</small></span><a href="'+gUrl+'" target="_blank" rel="noopener">导航</a>';
+      row.addEventListener('click',function(e){
+        if(e.target.tagName==='A') return;
+        var item=mlPopups[k];
+        if(mlMap&&mlReady&&item){
+          mlMarkers.forEach(function(m){ if(m.getPopup()&&m.getPopup().isOpen()) m.togglePopup(); });
+          mlMap.flyTo({center:[sp.x,sp.y],zoom:15.2,duration:650});
+          item.mk.togglePopup();
+        }
+      });
+      list.appendChild(row);
+    });
+    sheet.appendChild(list);
+    var gm=document.querySelector('#d'+d+' a.gmap'); if(gm){ var a=gm.cloneNode(true); sheet.appendChild(a); }
+  }
   function apply(){ pan.style.transform='translate('+view.x+'px,'+view.y+'px) scale('+view.s+')'; }
   function fit(){
     var svg=pan.querySelector('svg'); if(!svg) return;
@@ -2037,34 +2253,34 @@
     view.x=cx-(cx-view.x)*f; view.y=cy-(cy-view.y)*f; view.s=s; apply();
   }
   function rmTabs(){
-    var h='<button class="map-chip" type="button" data-day="0">全程 · 全道</button>';
+    var h='<button class="map-chip'+(view.day===0?' active':'')+'" type="button" data-day="0">全程 · 全道</button>';
     for(var d=1;d<=7;d++){ var c=document.querySelector('.route-map[data-day="'+d+'"]'); if(!c) continue;
       h+='<button class="map-chip'+(view.day===d?' active':'')+'" type="button" data-day="'+d+'"><i style="background:'+c.style.getPropertyValue('--day')+'"></i>D'+d+'</button>'; }
     tabs.innerHTML=h;
   }
   function show(d){
-    var card=document.querySelector('.route-map[data-day="'+d+'"]'); if(!card) return;
     view.day=d; rmTabs();
-    var svg=card.querySelector('.rm-svg').cloneNode(true); svg.removeAttribute('preserveAspectRatio');
-    pan.innerHTML=''; pan.appendChild(svg);
-    var g=svg.querySelector('.rm-base'); if(g.getAttribute('data-state')!=='ok'){ g.removeAttribute('data-state'); ensure(g); }
-    var more=card.querySelector('.rm-more').cloneNode(true); more.hidden=false;
-    sheet.style.setProperty('--day',card.style.getPropertyValue('--day'));
-    sheet.innerHTML=''; sheet.appendChild(more);
-    var gm=document.querySelector('#d'+d+' a.gmap'); if(gm){ var a=gm.cloneNode(true); sheet.appendChild(a); }
-    requestAnimationFrame(function(){ requestAnimationFrame(fit); });
+    mlSheet(d);
+    if(mlReady){ mlMap.resize(); mlRender(d); return; }
+    // offline / pre-load fallback to local SVG
+    var fd=d||1,card=document.querySelector('.route-map[data-day="'+fd+'"]');
+    if(card){
+      var svg=card.querySelector('.rm-svg').cloneNode(true); svg.removeAttribute('preserveAspectRatio');
+      pan.innerHTML=''; pan.appendChild(svg);
+      var g=svg.querySelector('.rm-base'); if(g.getAttribute('data-state')!=='ok'){ g.removeAttribute('data-state'); ensure(g); }
+      requestAnimationFrame(function(){ requestAnimationFrame(fit); });
+    }
+    mlEnsure().then(function(){ if(!ovl.hidden){ mlMap.resize(); mlRender(view.day); } }).catch(function(){});
   }
-  function openRm(d){ ovl.hidden=false; document.body.style.overflow='hidden'; show(d||view.day); }
+  function openRm(d){ ovl.hidden=false; document.body.style.overflow='hidden'; show(typeof d==='number'?d:view.day); }
   function closeRm(){ ovl.hidden=true; document.body.style.overflow=''; }
-  var todayN=today?tripDays.indexOf(today)+1:1; view.day=todayN;
+  var todayN=today?tripDays.indexOf(today)+1:0; view.day=todayN;
   document.getElementById('rmFab').addEventListener('click',function(){ openRm(); });
   document.getElementById('rmClose').addEventListener('click',closeRm);
   thumbs.forEach(function(t){ t.addEventListener('click',function(){ openRm(+t.getAttribute('data-day')); }); });
   tabs.addEventListener('click',function(e){
     var b=e.target.closest('[data-day]'); if(!b) return;
-    var d=+b.getAttribute('data-day');
-    if(d===0){ closeRm(); backToRm=true; mapPickDay(0); mapOpenOvl(); return; }
-    show(d);
+    show(+b.getAttribute('data-day'));
   });
   // the old top-bar 地图 chip now opens the same big map
   var oldOpen=document.getElementById('mapOpen');
@@ -2085,12 +2301,12 @@
   var pts={},last=null,lastTap=0;
   function rel(e){ var r=stage.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}; }
   stage.addEventListener('pointerdown',function(e){
-    if(e.target.closest('.rm-zoom')) return;
+    if(mlReady||e.target.closest('.rm-zoom')) return;
     stage.setPointerCapture(e.pointerId); pts[e.pointerId]=rel(e); last=null;
     var now=Date.now(); if(now-lastTap<300&&Object.keys(pts).length===1){ var p=rel(e); zoomAt(2,p.x,p.y); } lastTap=now;
   });
   stage.addEventListener('pointermove',function(e){
-    if(!pts[e.pointerId]) return;
+    if(mlReady||!pts[e.pointerId]) return;
     var p=rel(e),ids=Object.keys(pts);
     if(ids.length===1){ view.x+=p.x-pts[e.pointerId].x; view.y+=p.y-pts[e.pointerId].y; apply(); }
     else if(ids.length===2){
@@ -2102,8 +2318,8 @@
   });
   function up(e){ delete pts[e.pointerId]; last=null; }
   stage.addEventListener('pointerup',up); stage.addEventListener('pointercancel',up);
-  stage.addEventListener('wheel',function(e){ e.preventDefault(); var p=rel(e); zoomAt(e.deltaY<0?1.15:0.87,p.x,p.y); },{passive:false});
-  addEventListener('resize',function(){ if(!ovl.hidden) fit(); });
+  stage.addEventListener('wheel',function(e){ if(mlReady) return; e.preventDefault(); var p=rel(e); zoomAt(e.deltaY<0?1.15:0.87,p.x,p.y); },{passive:false});
+  addEventListener('resize',function(){ if(!ovl.hidden){ if(mlReady) mlMap.resize(); else fit(); } });
 })();
   // <<< routemap.js
   var statusEl=document.getElementById('appStatus');

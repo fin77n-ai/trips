@@ -1,0 +1,13 @@
+# Trips · 离线旅行攻略合集（AI 随行助手索引）
+
+> 在线合集页：https://fin77n-ai.github.io/trips/
+
+本目录供 Gemini / ChatGPT / Claude 等 AI 助手在旅途中快速读取行程上下文、硬边界、Plan B 与精确点位。
+
+## 可用旅程随行手册
+
+- **2026.12.25–12.31 北海道七日冬旅（洞爷湖 × 札幌 × 美瑛 × 小樽）**
+  - AI 专供纯文本手册：https://fin77n-ai.github.io/trips/trips/2026-12-hokkaido/llms.txt
+  - 手机离线 PWA 页面：https://fin77n-ai.github.io/trips/trips/2026-12-hokkaido/
+- **2026.07 九州六日游**
+  - 手机离线 PWA 页面：https://fin77n-ai.github.io/trips/trips/2026-07-kyushu/

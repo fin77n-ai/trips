@@ -1,12 +1,14 @@
-const CACHE_NAME = 'hokkaido-seven-days-v32';
+const CACHE_NAME = 'hokkaido-seven-days-v34';
 // Wikimedia photo thumbnails live in their own cache so a new itinerary version does not wipe them
 const PHOTO_CACHE = 'hokkaido-photos-v1';
 // OpenFreeMap vector tiles for the 每日路线图 base map: once a day's map has been opened online, it works offline
 const MAP_CACHE = 'hokkaido-maptiles-v1';
-const CACHE_FIRST = { 'thumb.wikimedia.org': PHOTO_CACHE, 'tiles.openfreemap.org': MAP_CACHE };
+const CACHE_FIRST = { 'thumb.wikimedia.org': PHOTO_CACHE, 'tiles.openfreemap.org': MAP_CACHE, 'unpkg.com': MAP_CACHE };
 const APP_FILES = [
   './',
   './index.html',
+  './llms.txt',
+  './hokkaido-7days.kml',
   './manifest.webmanifest',
   './icon.svg',
   './apple-touch-icon.png',
